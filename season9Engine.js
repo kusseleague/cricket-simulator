@@ -139,7 +139,7 @@ const s9SpinBowlers = new Set([
     "Rohit Sharma",
     "Rinku Singh",
     "Piyush Chawla",
-    "Mujeeb ur Rahman",
+    "Mujeeb Ur Rahman",
     "Yuvraj Singh",
     "Ravi Bishnoi",
     "Harbhajan Singh",
