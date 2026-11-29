@@ -147,6 +147,10 @@ const s9SpinBowlers = new Set([
     "Amit Mishra",
     "Tristian Stubbs",
     "Shadab Khan",
+    "Reeza Hendricks",
+    "Ish Sodhi",
+    "Murugan Ashwin"
+    
 
 ]);
 
