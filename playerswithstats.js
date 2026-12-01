@@ -28,7 +28,7 @@ const players = [
 ["Rassie van der Dussen","Batsman",85,10,86,39.64,1.4304,75,87,null,null,null,null,null],
 ["Aiden Markram","All Rounder",82,60,88,30.38,1.3552,65,87,34.75,8.01,26,80,60],
 ["AB de Villiers","Wicketkeeper",87,10,88,39.7,1.5168,80,98,null,null,null,null,null],
-["Devon Conway","Batsman",82,20,86,43.2,1.3971,65,87,null,null,null,null,null],
+["Devon Conway","Batsman",86,20,86,43.2,1.3971,65,87,null,null,null,null,null],
 ["Tom Latham","Wicketkeeper",81,10,87,27.14,1.096,45,87,null,null,null,null,null],
 ["Tim Seifert","Batsman",85,30,86,46.33,1.6746,85,87,null,null,null,null,null],
 ["Nicholas Pooran","Wicketkeeper",84,10,86,31.58,1.6409,85,87,null,null,null,null,null],
