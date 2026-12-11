@@ -2035,6 +2035,17 @@ function displaySelectedTeams(){
 // CONFIRM SELECTED TEAMS
 // ===============================
 
+function countEligibleBowlers(team){
+
+    return new Set(
+        team.filter(player =>
+            player.role === "Bowler" ||
+            player.role === "All Rounder"
+        ).map(player => player.name)
+    ).size;
+
+}
+
 function confirmTeams(){
 
     if(teamA.length !== 11){
