@@ -609,7 +609,9 @@ function initialiseKnockoutSuperOver(){
         <br><br>
 
         <h3>🏆 Winner Takes All</h3>
-
+        <button onclick="showSuperOverSelection()">
+            🏏 Select Super Over Players
+        </button>
     `;
 
 }
