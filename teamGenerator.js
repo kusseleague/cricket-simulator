@@ -382,6 +382,16 @@ function chooseDecision(choice,winner){
 
 function startMatch(){
 
+    if(
+    countEligibleBowlers(teamA) < 5 ||
+    countEligibleBowlers(teamB) < 5
+){
+
+    alert("Both teams must have at least 5 eligible bowlers.");
+
+    return;
+}
+
     // Reset Season 9 player form
     s9ResetPlayerForm();
     freeHit = false;
