@@ -3767,10 +3767,23 @@ else if (fixture.stage === "eliminator") {
 
                 <br><br>
 
-                ${
-    fixture.winner
+               ${
+    fixture.decidedBySuperOver
+    ? `🏆 Winner: ${fixture.winner.name} (Super Over)`
+    : fixture.winner
     ? `🏆 Winner: ${fixture.winner.name}`
     : "🤝 MATCH TIED — 1 POINT EACH"
+}
+
+${
+    fixture.decidedBySuperOver
+    ? fixture.superOverResults.map(result => `
+        <br><br>
+        🔥 Super Over ${result.round}: 
+        ${result.scoreA} - ${result.scoreB}
+        ${result.tied ? "(Tied)" : ""}
+    `).join("")
+    : ""
 }
             `;
 
