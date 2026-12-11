@@ -832,11 +832,7 @@ function confirmSuperOverSelection(){
         </h3>
     `;
 
-    console.log(
-        "SUPER OVER SELECTIONS:",
-        pending.selectionA,
-        pending.selectionB
-    );
+  startSuperOverRound();
 
 }
 
