@@ -3030,6 +3030,12 @@ function confirmTournamentXI(){
 
     }
 
+    if(countEligibleBowlers(tournamentSelectedPlayers) < 5){
+
+    alert("Your Playing XI must contain at least 5 bowlers or all-rounders.");
+
+    return;
+}
 
     tournamentTeams[
         tournamentSelectingTeam
