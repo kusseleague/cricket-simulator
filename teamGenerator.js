@@ -523,6 +523,24 @@ bowlingTeam.forEach(player => {
 // FINISH MATCH
 // ===============================
 
+// ===============================
+// TOURNAMENT SUPER OVER STATE
+// ===============================
+
+let pendingKnockoutSuperOver = null;
+
+function isKnockoutFixture(fixture){
+
+    return [
+        "semi",
+        "qualifier",
+        "eliminator",
+        "third",
+        "final"
+    ].includes(fixture.stage);
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
