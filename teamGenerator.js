@@ -2064,6 +2064,19 @@ function confirmTeams(){
         return;
     }
 
+    if(countEligibleBowlers(teamA) < 5){
+
+    alert("Team A must have at least 5 bowlers or all-rounders.");
+
+    return;
+}
+
+if(countEligibleBowlers(teamB) < 5){
+
+    alert("Team B must have at least 5 bowlers or all-rounders.");
+
+    return;
+}
 
     document.getElementById("teamConfirmMessage").innerHTML =
     "✅ Teams confirmed!";
