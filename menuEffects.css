@@ -208,3 +208,32 @@
         opacity: 0.3;
     }
 }
+
+
+/* TEMPORARY ANIMATION TEST */
+
+.kkClouds {
+    animation-duration: 8s;
+    filter: blur(15px);
+}
+
+.kkMountainFog {
+    animation-duration: 6s;
+    filter: blur(15px);
+}
+
+.kkStadiumGlow {
+    animation-duration: 2s;
+}
+
+.kkLavaGlow {
+    animation-duration: 3s;
+    filter: blur(6px);
+}
+
+.kkClouds,
+.kkMountainFog,
+.kkStadiumGlow,
+.kkLavaGlow {
+    animation-play-state: running;
+}
