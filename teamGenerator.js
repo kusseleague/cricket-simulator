@@ -1313,6 +1313,82 @@ function finishSuperOverInnings(){
 
 }
 
+function completeKnockoutSuperOver(winnerTeam){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending){
+        return;
+    }
+
+    const fixture =
+        tournamentFixtures[pending.fixtureIndex];
+
+    if(!fixture || fixture.played){
+        return;
+    }
+
+    if(
+        winnerTeam !== fixture.teamA &&
+        winnerTeam !== fixture.teamB
+    ){
+        return;
+    }
+
+    // Save Super Over results separately
+
+    fixture.decidedBySuperOver = true;
+
+    fixture.superOverResults = pending.results.map(
+        result => ({...result})
+    );
+
+    // Restore original match information
+
+    currentTournamentFixtureIndex =
+        pending.fixtureIndex;
+
+    firstInningsScore =
+        pending.firstInningsScore;
+
+    firstInningsWickets =
+        pending.firstInningsWickets;
+
+    secondInningsWickets =
+        pending.secondInningsWickets;
+
+    firstInningsBalls =
+        pending.firstInningsBalls;
+
+    secondInningsBalls =
+        pending.secondInningsBalls;
+
+    currentFirstInningsTeam =
+        pending.firstInningsTeam;
+
+    currentSecondInningsTeam =
+        pending.secondInningsTeam;
+
+    const originalSecondScore =
+        pending.secondInningsFinalScore;
+
+    // Clear Super Over state
+
+    pendingKnockoutSuperOver = null;
+
+    // Allow normal result processing
+
+    matchOver = false;
+
+    // Reuse existing knockout progression
+
+    finishMatch(
+        winnerTeam,
+        originalSecondScore
+    );
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
