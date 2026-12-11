@@ -357,3 +357,37 @@
         animation: none;
     }
 }
+
+
+/* RETURN TO MAIN MENU BUTTON */
+
+#kkBackButton {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10000;
+
+    padding: 12px 20px;
+
+    background: rgba(10, 10, 10, 0.85);
+    border: 1px solid #a52a2a;
+    border-left: 3px solid #e53935;
+    border-radius: 4px;
+
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#kkBackButton:hover {
+    background: rgba(140, 15, 15, 0.9);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+#kkBackButton[hidden] {
+    display: none !important;
+}
