@@ -1871,6 +1871,24 @@ function updateScoreboard(message){
 
 function startTeamSelection(){
 
+    // Disconnect Quick Match from tournament fixtures
+    currentTournamentFixtureIndex = null;
+
+    currentFirstInningsTeam = null;
+    currentSecondInningsTeam = null;
+
+    // Create fresh Quick Match squads
+    teamA = [];
+    teamB = [];
+
+    displaySelectedTeams();
+
+    document.getElementById("matchSetup").style.display = "none";
+    document.getElementById("matchArea").style.display = "none";
+
+    document.getElementById("batBowlChoice").innerHTML = "";
+    document.getElementById("teamConfirmMessage").innerHTML = "";
+
     document.getElementById("teamSelection").style.display = "block";
 
     loadPlayerDropdowns();
