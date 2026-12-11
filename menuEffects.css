@@ -237,3 +237,99 @@
 .kkLavaGlow {
     animation-play-state: running;
 }
+
+/* ==========================================
+   MOVING MOUNTAIN MIST
+   ========================================== */
+
+.kkMountainFog {
+    top: 30%;
+    bottom: auto;
+    left: 25%;
+    width: 75%;
+    height: 45%;
+
+    background: none;
+    filter: none;
+    animation: none;
+    opacity: 1;
+}
+
+.kkMountainFog::before,
+.kkMountainFog::after {
+    content: "";
+    position: absolute;
+    width: 65%;
+    height: 18%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(185, 190, 200, 0.25),
+        rgba(140, 145, 155, 0.12) 40%,
+        transparent 75%
+    );
+
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+/* Upper mountain mist */
+
+.kkMountainFog::before {
+    top: 20%;
+    left: 0;
+
+    animation: kkUpperMist 18s linear infinite;
+}
+
+/* Lower mountain mist */
+
+.kkMountainFog::after {
+    top: 65%;
+    left: 10%;
+
+    animation: kkLowerMist 25s linear infinite;
+}
+
+@keyframes kkUpperMist {
+    0% {
+        transform: translate(-40%, 10%) rotate(-8deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(100%, -25%) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+@keyframes kkLowerMist {
+    0% {
+        transform: translate(90%, 0);
+        opacity: 0;
+    }
+
+    20%, 80% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-60%, 20%);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kkMountainFog::before,
+    .kkMountainFog::after {
+        animation: none;
+    }
+}
