@@ -588,9 +588,53 @@ function finishMatch(winnerTeam, secondInningsFinalScore){
 
             }
 
+                       // ===============================
+            // KNOCKOUT TIE — SUPER OVER
+            // ===============================
+
+            if(
+                isKnockoutFixture(fixture) &&
+                scoreA === scoreB
+            ){
+
+                pendingKnockoutSuperOver = {
+
+                    fixtureIndex: currentTournamentFixtureIndex,
+
+                    scoreA: scoreA,
+                    scoreB: scoreB,
+
+                    firstInningsScore: firstInningsScore,
+
+                    secondInningsFinalScore: secondInningsFinalScore,
+
+                    firstInningsWickets: firstInningsWickets,
+                    secondInningsWickets: secondInningsWickets,
+
+                    firstInningsBalls: firstInningsBalls,
+                    secondInningsBalls: secondInningsBalls,
+
+                    firstInningsTeam: currentFirstInningsTeam,
+                    secondInningsTeam: currentSecondInningsTeam,
+
+                    round: 1,
+                    results: []
+
+                };
+
+                fixture.winner = null;
+
+                console.log(
+                    "🔥 KNOCKOUT TIE — SUPER OVER REQUIRED",
+                    pendingKnockoutSuperOver
+                );
+
+                return;
+            }
+
             // Save result
 
-           fixture.played = true;
+            fixture.played = true;
 
 fixture.scoreA = scoreA;
 fixture.scoreB = scoreB;
