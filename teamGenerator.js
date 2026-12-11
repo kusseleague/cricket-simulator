@@ -1095,6 +1095,95 @@ function nextSuperOverBall(){
 
 }
 
+function updateSuperOverScoreboard(message){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending || !pending.live){
+        return;
+    }
+
+    const live = pending.live;
+
+    const fixture =
+        tournamentFixtures[pending.fixtureIndex];
+
+    const battingName =
+        live.side === "A"
+        ? fixture.teamA.name
+        : fixture.teamB.name;
+
+    const overs =
+        Math.floor(live.balls / 6) +
+        "." +
+        (live.balls % 6);
+
+    document.getElementById("scoreboard").innerHTML = `
+
+        <h2>🔥 SUPER OVER ${pending.round}</h2>
+
+        <h3>${battingName}</h3>
+
+        <h2>${live.score}/${live.wickets}</h2>
+
+        Overs: ${overs}
+
+        <br><br>
+
+        ${
+            pending.innings === 2
+            ? `Target: ${live.target}<br>
+               Need ${Math.max(0, live.target - live.score)}
+               runs from ${6 - live.balls} balls`
+            : "FIRST INNINGS"
+        }
+
+        <br><br>
+
+        🏏 ${live.striker?.name || "ALL OUT"} ⭐
+
+        <br>
+
+        🏏 ${live.nonStriker?.name || "-"}
+
+        <br><br>
+
+        ⚾ ${live.bowler.name}
+
+        <br><br>
+
+        🗣 ${message}
+
+        <br><br>
+
+        <button onclick="nextSuperOverBall()"
+            ${
+                live.balls >= 6 ||
+                live.wickets >= 2 ||
+                (pending.innings === 2 &&
+                live.score >= live.target)
+                ? "disabled"
+                : ""
+            }>
+            🏏 Next Ball
+        </button>
+
+        <hr>
+
+        Original Match Result:
+
+        <br>
+
+        ${fixture.teamA.name}: ${pending.scoreA}
+
+        <br>
+
+        ${fixture.teamB.name}: ${pending.scoreB}
+
+    `;
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
