@@ -3330,6 +3330,8 @@ function createTournament(){
 
     tournamentTeams = [];
 
+pendingKnockoutSuperOver = null;
+    
     knockoutStarted = false;
     semiFinalsCreated = false;
     finalCreated = false;
