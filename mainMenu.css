@@ -208,3 +208,10 @@ body:has(#kkMainMenu:not([hidden]):not([style*="display: none"])) #stumpsHud can
     filter: grayscale(1) sepia(1)
             saturate(8) hue-rotate(310deg);
 }
+
+
+/* HIDE MAIN MENU WHEN ENTERING A GAME MODE */
+
+#kkMainMenu[hidden] {
+    display: none !important;
+}
