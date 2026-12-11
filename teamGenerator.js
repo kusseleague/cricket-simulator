@@ -541,6 +541,79 @@ function isKnockoutFixture(fixture){
 
 }
 
+function initialiseKnockoutSuperOver(){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending){
+        return;
+    }
+
+    const fixture =
+        tournamentFixtures[pending.fixtureIndex];
+
+    if(!fixture || fixture.played){
+        return;
+    }
+
+    // Stop normal match autoplay
+
+    if(autoPlayTimer){
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+    }
+
+    matchSession++;
+    matchOver = true;
+
+    // Hide normal match controls
+
+    const nextButton = document.querySelector(
+        "button[onclick='nextBall()']"
+    );
+
+    const autoButton = document.querySelector(
+        "button[onclick='autoPlayMatch()']"
+    );
+
+    if(nextButton){
+        nextButton.style.display = "none";
+    }
+
+    if(autoButton){
+        autoButton.style.display = "none";
+    }
+
+    // Display Super Over announcement
+
+    document.getElementById("scoreboard").innerHTML = `
+
+        <h2>🔥 SUPER OVER ${pending.round}</h2>
+
+        <h3>🤝 MATCH TIED!</h3>
+
+        ${fixture.teamA.name}: ${pending.scoreA}
+
+        <br>
+
+        ${fixture.teamB.name}: ${pending.scoreB}
+
+        <br><br>
+
+        Each team will face one over.
+
+        <br>
+
+        Maximum 2 wickets per team.
+
+        <br><br>
+
+        <h3>🏆 Winner Takes All</h3>
+
+    `;
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
