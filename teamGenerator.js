@@ -905,25 +905,41 @@ fixture.teamB.runsFor += scoreB;
 fixture.teamA.runsAgainst += scoreB;
 fixture.teamB.runsAgainst += scoreA;
 
+// ===============================
+// OFFICIAL T20 NRR CALCULATION
+// ===============================
+
+const nrrFirstInningsBalls =
+    firstInningsWickets >= 10
+    ? 120
+    : firstInningsBalls;
+
+const nrrSecondInningsBalls =
+    secondInningsWickets >= 10
+    ? 120
+    : secondInningsBalls;
+
 fixture.teamA.ballsFaced +=
     currentFirstInningsTeam === fixture.teamA
-    ? firstInningsBalls
-    : secondInningsBalls;
+    ? nrrFirstInningsBalls
+    : nrrSecondInningsBalls;
 
 fixture.teamB.ballsFaced +=
     currentFirstInningsTeam === fixture.teamA
-    ? secondInningsBalls
-    : firstInningsBalls;
+    ? nrrSecondInningsBalls
+    : nrrFirstInningsBalls;
 
 fixture.teamA.ballsBowled +=
     currentFirstInningsTeam === fixture.teamA
-    ? secondInningsBalls
-    : firstInningsBalls;
+    ? nrrSecondInningsBalls
+    : nrrFirstInningsBalls;
 
 fixture.teamB.ballsBowled +=
     currentFirstInningsTeam === fixture.teamA
-    ? firstInningsBalls
-    : secondInningsBalls;
+    ? nrrFirstInningsBalls
+    : nrrSecondInningsBalls;
+
+            
             fixture.teamA.nrr =
     (fixture.teamA.runsFor / (fixture.teamA.ballsFaced / 6)) -
     (fixture.teamA.runsAgainst / (fixture.teamA.ballsBowled / 6));
