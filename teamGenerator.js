@@ -392,6 +392,9 @@ function startMatch(){
     return;
 }
 
+    // Clear previous Super Over state
+pendingKnockoutSuperOver = null;
+    
     // Reset Season 9 player form
     s9ResetPlayerForm();
     freeHit = false;
