@@ -1184,6 +1184,135 @@ function updateSuperOverScoreboard(message){
 
 }
 
+function finishSuperOverInnings(){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending || !pending.live){
+        return;
+    }
+
+    const fixture =
+        tournamentFixtures[pending.fixtureIndex];
+
+    if(!fixture || fixture.played){
+        return;
+    }
+
+    const live = pending.live;
+
+    // Prevent premature innings completion
+
+    if(
+        live.balls < 6 &&
+        live.wickets < 2 &&
+        !(pending.innings === 2 &&
+          live.score >= live.target)
+    ){
+        return;
+    }
+
+    // ===============================
+    // FIRST INNINGS COMPLETE
+    // ===============================
+
+    if(pending.innings === 1){
+
+        pending.firstScore = live.score;
+        pending.firstWickets = live.wickets;
+        pending.firstBalls = live.balls;
+
+        pending.innings = 2;
+
+        startSuperOverInnings(pending.secondSide);
+
+        return;
+
+    }
+
+    // ===============================
+    // SECOND INNINGS COMPLETE
+    // ===============================
+
+    const secondScore = live.score;
+
+    const scoreA =
+        pending.firstSide === "A"
+        ? pending.firstScore
+        : secondScore;
+
+    const scoreB =
+        pending.firstSide === "B"
+        ? pending.firstScore
+        : secondScore;
+
+    // Save Super Over history separately
+
+    pending.results.push({
+
+        round: pending.round,
+
+        scoreA: scoreA,
+        scoreB: scoreB,
+
+        tied: scoreA === scoreB
+
+    });
+
+    pending.live = null;
+
+    // ===============================
+    // SUPER OVER TIED AGAIN
+    // ===============================
+
+    if(scoreA === scoreB){
+
+        pending.round++;
+
+        pending.selectionA = null;
+        pending.selectionB = null;
+
+        document.getElementById("scoreboard").innerHTML = `
+
+            <h2>🔥 SUPER OVER TIED!</h2>
+
+            <h3>SUPER OVER ${pending.round - 1} RESULT</h3>
+
+            ${fixture.teamA.name}: ${scoreA}
+
+            <br>
+
+            ${fixture.teamB.name}: ${scoreB}
+
+            <br><br>
+
+            <h2>⚔️ SUPER OVER ${pending.round} REQUIRED</h2>
+
+            <p>Another Super Over will decide the winner.</p>
+
+            <button onclick="showSuperOverSelection()">
+                🏏 Select Super Over Players
+            </button>
+
+        `;
+
+        return;
+
+    }
+
+    // ===============================
+    // SUPER OVER WINNER
+    // ===============================
+
+    const winnerTeam =
+        scoreA > scoreB
+        ? fixture.teamA
+        : fixture.teamB;
+
+    completeKnockoutSuperOver(winnerTeam);
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
