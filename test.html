@@ -739,6 +739,54 @@ body > *:not(#stumpsHud) {
 </head>
 
 <body onload="createTeamNameInputs()">
+<!-- KWICK KRICK PERMANENT MAIN MENU -->
+
+<div id="kkMainMenu">
+
+    <div class="kkMenuTitle">
+        <h1>KWICK KRICK</h1>
+        <span>SIMULATOR</span>
+    </div>
+
+    <div class="kkMenuButtons">
+
+        <button onclick="kkOpenMode('1vs1')">
+            QUICK MATCH
+        </button>
+
+        <button onclick="kkOpenMode('tournament')">
+            TOURNAMENT
+        </button>
+
+        <button onclick="kkOpenMode('tri')">
+            TRI-SERIES
+        </button>
+
+        <button onclick="kkOpenSuperOver()">
+            SUPER OVER
+        </button>
+
+        <button onclick="kkOpenPlayers()">
+            BROWSE PLAYERS
+        </button>
+
+        <button disabled>
+            HISTORY
+        </button>
+
+        <button disabled>
+            SETTINGS
+        </button>
+
+    </div>
+
+    <div class="kkMenuFooter">
+        KWICK KRICK SIMULATOR
+    </div>
+
+</div>
+
+<!-- END OF PERMANENT MAIN MENU -->
 <div id="matchWatermark">
    <div id="matchWatermark"></div>
     
