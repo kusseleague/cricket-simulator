@@ -2,30 +2,98 @@
    KWICK KRICK - MAIN MENU NAVIGATION
    ========================================== */
 
+/* SEPARATE TRI-SERIES FROM TOURNAMENT */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const triSeries = document.getElementById("triSeriesSetup");
+    const tournament = document.getElementById("tournamentSetup");
+
+    if (triSeries && tournament && tournament.contains(triSeries)) {
+        tournament.insertAdjacentElement("afterend", triSeries);
+    }
+
+    kkHideAllModes();
+});
+
+
+/* HIDE ALL GAME MODES */
+
+function kkHideAllModes() {
+
+    const sections = [
+        "stumpsOneVsOne",
+        "tournamentSetup",
+        "triSeriesSetup",
+        "superOverPanel",
+        "matchSetup",
+        "matchArea"
+    ];
+
+    sections.forEach(id => {
+
+        const section = document.getElementById(id);
+
+        if (section) {
+            section.style.display = "none";
+        }
+
+    });
+}
+
+
+/* HIDE MAIN MENU */
+
 function kkHideMainMenu() {
+
     document.getElementById("kkMainMenu").hidden = true;
     document.getElementById("kkBackButton").hidden = false;
 
     window.scrollTo(0, 0);
 }
 
+
+/* RETURN TO MAIN MENU */
+
 function kkReturnToMenu() {
+
+    kkHideAllModes();
+
     document.getElementById("kkMainMenu").hidden = false;
     document.getElementById("kkBackButton").hidden = true;
 
     window.scrollTo(0, 0);
 }
 
-/* GAME MODES */
+
+/* OPEN SELECTED GAME MODE */
 
 function kkOpenMode(mode) {
-    switchStumpsMode(mode);
-    kkHideMainMenu();
+
+    kkHideAllModes();
+
+    const modes = {
+        "1vs1": "stumpsOneVsOne",
+        "tournament": "tournamentSetup",
+        "tri": "triSeriesSetup"
+    };
+
+    const section = document.getElementById(modes[mode]);
+
+    if (section) {
+        section.style.display = "block";
+        kkHideMainMenu();
+    }
 }
+
 
 /* SUPER OVER */
 
 function kkOpenSuperOver() {
+
+    kkHideAllModes();
+
     openSuperOver();
+
     kkHideMainMenu();
 }
