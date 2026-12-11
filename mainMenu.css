@@ -1,1 +1,197 @@
+/* ==========================================
+   KWICK KRICK - PERMANENT MAIN MENU
+   Black & Crimson Cinematic Theme
+   ========================================== */
 
+#kkMainMenu {
+    position: fixed !important;
+    inset: 0;
+    z-index: 999999 !important;
+
+    width: 100%;
+    height: 100dvh;
+    overflow: auto;
+
+    background-color: #090909;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.65) 0%,
+            rgba(0, 0, 0, 0.15) 45%,
+            transparent 75%
+        ),
+        url("mainMenu.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* MAIN TITLE */
+
+.kkMenuTitle {
+    position: absolute;
+    top: 6%;
+    right: 5%;
+    text-align: right;
+}
+
+.kkMenuTitle h1 {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(26px, 4vw, 60px);
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(255, 40, 40, 0.45),
+        0 0 40px rgba(255, 0, 0, 0.2);
+}
+
+.kkMenuTitle span {
+    font-size: clamp(14px, 2vw, 28px);
+    font-weight: 500;
+    letter-spacing: 10px;
+    color: #dddddd;
+}
+
+/* MENU BUTTON CONTAINER */
+
+.kkMenuButtons {
+    position: absolute;
+    left: 7%;
+    top: 52%;
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    width: 290px;
+    max-width: 80%;
+}
+
+/* MENU BUTTONS */
+
+#kkMainMenu .kkMenuButtons button {
+    width: 100%;
+    margin: 0;
+    padding: 17px 20px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(75, 8, 8, 0.75),
+        rgba(15, 15, 15, 0.85)
+    );
+
+    border: 1px solid #782626;
+    border-left: 3px solid #bd3030;
+    border-radius: 4px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: #eeeeee;
+    text-align: center;
+
+    box-shadow: 0 0 12px rgba(180, 0, 0, 0.12);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* RED GLOW ON HOVER */
+
+#kkMainMenu .kkMenuButtons button:hover:not(:disabled),
+#kkMainMenu .kkMenuButtons button:focus-visible {
+    background: linear-gradient(
+        110deg,
+        rgba(160, 15, 15, 0.9),
+        rgba(50, 5, 5, 0.85)
+    );
+
+    border-color: #ff4545;
+    color: white;
+
+    transform: translateX(10px);
+
+    box-shadow:
+        0 0 15px rgba(255, 30, 30, 0.45),
+        0 0 35px rgba(255, 0, 0, 0.15);
+}
+
+/* DISABLED FEATURES */
+
+#kkMainMenu .kkMenuButtons button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* FOOTER */
+
+.kkMenuFooter {
+    position: absolute;
+    bottom: 3%;
+    left: 7%;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* SMALLER SCREENS */
+
+@media (max-width: 700px), (max-height: 650px) {
+
+    .kkMenuTitle {
+        position: relative;
+        top: auto;
+        right: auto;
+        padding: 25px 15px;
+        text-align: center;
+    }
+
+    .kkMenuTitle span {
+        letter-spacing: 5px;
+    }
+
+    .kkMenuButtons {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        margin: 20px auto;
+        gap: 9px;
+    }
+
+    #kkMainMenu .kkMenuButtons button {
+        padding: 12px;
+        font-size: 11px;
+    }
+
+    .kkMenuFooter {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        padding: 20px;
+        text-align: center;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #kkMainMenu .kkMenuButtons button {
+        transition: none;
+    }
+}
