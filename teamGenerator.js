@@ -923,6 +923,178 @@ function startSuperOverInnings(side){
 
 }
 
+function nextSuperOverBall(){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending || !pending.live){
+        return;
+    }
+
+    const live = pending.live;
+
+    if(
+        live.balls >= 6 ||
+        live.wickets >= 2 ||
+        !live.striker ||
+        !live.nonStriker
+    ){
+        return;
+    }
+
+    const venue =
+        document.getElementById("venueSelect")?.value
+        || "melbourne";
+
+    const matchContext = {
+
+        venue: venue,
+
+        balls: live.balls,
+
+        score: live.score,
+
+        wickets: live.wickets,
+
+        target: live.target,
+
+        secondInnings: pending.innings === 2,
+
+        batsmanBalls:
+            live.batsmanBalls[live.striker.name] || 0,
+
+        bowlerBalls: live.balls,
+
+        bowlerRuns: live.score,
+
+        bowlerWickets: live.wickets
+
+    };
+
+    // Use the existing Season 9 probability engine
+
+    let result = s9SimulateBall(
+        live.striker,
+        live.bowler,
+        matchContext
+    );
+
+    let message = "";
+
+    // ===============================
+    // EXTRAS
+    // ===============================
+
+    if(result === "WD" || result === "NB"){
+
+        live.score++;
+
+        if(result === "NB"){
+            live.freeHit = true;
+        }
+
+        message =
+            result === "WD"
+            ? "Wide ball (+1)"
+            : "No-ball (+1) — FREE HIT!";
+
+    }
+
+    else{
+
+        // Free hit protection
+
+        if(live.freeHit){
+
+            if(result === "W"){
+                result = 0;
+            }
+
+            live.freeHit = false;
+
+        }
+
+        live.balls++;
+
+        const batterName = live.striker.name;
+
+        live.batsmanBalls[batterName] =
+            (live.batsmanBalls[batterName] || 0) + 1;
+
+        // ===============================
+        // WICKET
+        // ===============================
+
+        if(result === "W"){
+
+            live.wickets++;
+
+            message = `💥 OUT! ${batterName}`;
+
+            if(live.wickets === 1){
+
+                live.striker = live.reserve;
+
+            }
+
+            else{
+
+                live.striker = null;
+
+            }
+
+        }
+
+        // ===============================
+        // RUNS
+        // ===============================
+
+        else{
+
+            live.score += result;
+
+            message =
+                result === 6
+                ? `🚀 SIX! ${batterName}`
+                : result === 4
+                ? `🔥 FOUR! ${batterName}`
+                : `${batterName} scores ${result}`;
+
+            if(result % 2 === 1){
+
+                const temp = live.striker;
+
+                live.striker = live.nonStriker;
+
+                live.nonStriker = temp;
+
+            }
+
+        }
+
+    }
+
+    updateSuperOverScoreboard(message);
+
+    // Successful chase or completed innings
+
+    if(
+        (pending.innings === 2 &&
+        live.score >= live.target) ||
+
+        live.balls >= 6 ||
+
+        live.wickets >= 2
+    ){
+
+        finishSuperOverInnings();
+
+        return;
+
+    }
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
