@@ -1781,6 +1781,34 @@ ${scoreB}
 
 <br><br>
 
+${
+    fixture.decidedBySuperOver
+    ? `
+        <hr>
+
+        ${fixture.superOverResults.map(result => `
+
+            <h3>🔥 SUPER OVER ${result.round}</h3>
+
+            ${fixture.teamA.name}: ${result.scoreA}
+
+            <br>
+
+            ${fixture.teamB.name}: ${result.scoreB}
+
+            <br>
+
+            ${result.tied ? "🤝 TIED" : ""}
+
+            <br>
+
+        `).join("")}
+
+        <hr>
+    `
+    : ""
+}
+
 <button onclick="returnToTournament()">
     🏆 TOURNAMENT
 </button>
