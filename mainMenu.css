@@ -195,3 +195,16 @@
         transition: none;
     }
 }
+
+/* MAIN MENU - ANIMATED RADAR HUD */
+
+body:has(#kkMainMenu:not([hidden]):not([style*="display: none"])) #stumpsHud {
+    z-index: 1000000 !important;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+body:has(#kkMainMenu:not([hidden]):not([style*="display: none"])) #stumpsHud canvas {
+    filter: grayscale(1) sepia(1)
+            saturate(8) hue-rotate(310deg);
+}
