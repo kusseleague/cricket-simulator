@@ -622,7 +622,11 @@ function finishMatch(winnerTeam, secondInningsFinalScore){
 
                 };
 
-                fixture.winner = null;
+                              fixture.winner = null;
+
+                initialiseKnockoutSuperOver();
+
+                return;
 
                 console.log(
                     "🔥 KNOCKOUT TIE — SUPER OVER REQUIRED",
