@@ -836,6 +836,93 @@ function confirmSuperOverSelection(){
 
 }
 
+function startSuperOverRound(){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending || !pending.selectionA || !pending.selectionB){
+        return;
+    }
+
+    const fixture =
+        tournamentFixtures[pending.fixtureIndex];
+
+    if(!fixture || fixture.played){
+        return;
+    }
+
+    // The team batting second in the original
+    // match bats first in the first Super Over.
+    // Alternate batting order for repeated rounds.
+
+    const originalSecond =
+        pending.secondInningsTeam === fixture.teamA
+        ? "A"
+        : "B";
+
+    pending.firstSide =
+        pending.round % 2 === 1
+        ? originalSecond
+        : originalSecond === "A" ? "B" : "A";
+
+    pending.secondSide =
+        pending.firstSide === "A" ? "B" : "A";
+
+    pending.innings = 1;
+    pending.firstScore = 0;
+
+    startSuperOverInnings(pending.firstSide);
+
+}
+
+
+function startSuperOverInnings(side){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending){
+        return;
+    }
+
+    const battingSelection =
+        side === "A"
+        ? pending.selectionA
+        : pending.selectionB;
+
+    const bowlingSelection =
+        side === "A"
+        ? pending.selectionB
+        : pending.selectionA;
+
+    pending.live = {
+
+        side: side,
+
+        score: 0,
+        wickets: 0,
+        balls: 0,
+
+        striker: battingSelection.batsmen[0],
+        nonStriker: battingSelection.batsmen[1],
+        reserve: battingSelection.batsmen[2],
+
+        bowler: bowlingSelection.bowler,
+
+        batsmanBalls: {},
+
+        freeHit: false,
+
+        target:
+            pending.innings === 2
+            ? pending.firstScore + 1
+            : 0
+
+    };
+
+    updateSuperOverScoreboard("Super Over started!");
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
