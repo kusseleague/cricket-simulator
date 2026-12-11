@@ -57,6 +57,22 @@ function kkHideMainMenu() {
 
 function kkReturnToMenu() {
 
+    // Stop any active autoplay
+
+    if (typeof autoPlayTimer !== "undefined") {
+
+        clearTimeout(autoPlayTimer);
+
+        autoPlayTimer = null;
+    }
+
+    // Invalidate any pending autoplay callbacks
+
+    if (typeof matchSession !== "undefined") {
+
+        matchSession++;
+    }
+
     kkHideAllModes();
 
     document.getElementById("kkMainMenu").hidden = false;
