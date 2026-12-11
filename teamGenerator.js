@@ -1440,10 +1440,11 @@ function finishMatch(winnerTeam, secondInningsFinalScore){
             // KNOCKOUT TIE — SUPER OVER
             // ===============================
 
-            if(
-                isKnockoutFixture(fixture) &&
-                scoreA === scoreB
-            ){
+           if(
+    isKnockoutFixture(fixture) &&
+    scoreA === scoreB &&
+    !fixture.decidedBySuperOver
+){
 
                 pendingKnockoutSuperOver = {
 
