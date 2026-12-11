@@ -1761,7 +1761,9 @@ if(
 
 <h3>
 ${
-    scoreA === scoreB
+    fixture.decidedBySuperOver
+    ? `🏆 ${winnerTeam.name} WINS THE SUPER OVER!`
+    : scoreA === scoreB
     ? "🤝 MATCH TIED!"
     : `🏆 ${winnerTeam.name} WINS!`
 }
