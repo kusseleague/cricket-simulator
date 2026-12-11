@@ -215,3 +215,9 @@ body:has(#kkMainMenu:not([hidden]):not([style*="display: none"])) #stumpsHud can
 #kkMainMenu[hidden] {
     display: none !important;
 }
+
+/* REMOVE OLD MODE NAVIGATION */
+
+#stumpsModeNav {
+    display: none !important;
+}
