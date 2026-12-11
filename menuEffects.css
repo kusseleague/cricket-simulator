@@ -115,3 +115,96 @@
         animation: none;
     }
 }
+
+
+/* ==========================================
+   STADIUM - PULSATING RED ILLUMINATION
+   ========================================== */
+
+.kkStadiumGlow {
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 68% 55%,
+        rgba(255, 20, 10, 0.24) 0%,
+        rgba(200, 0, 0, 0.08) 15%,
+        transparent 30%
+    );
+
+    mix-blend-mode: screen;
+    pointer-events: none;
+
+    animation: kkStadiumPulse 8s ease-in-out infinite;
+}
+
+@keyframes kkStadiumPulse {
+    0%, 100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.85;
+    }
+}
+
+/* ==========================================
+   MOUNTAIN - SUBTLE LAVA MOVEMENT
+   ========================================== */
+
+.kkLavaGlow {
+    position: absolute;
+    top: 20%;
+    left: 35%;
+    width: 60%;
+    height: 65%;
+
+    background:
+        radial-gradient(
+            ellipse at 65% 30%,
+            rgba(255, 25, 0, 0.20),
+            transparent 20%
+        ),
+        radial-gradient(
+            ellipse at 45% 65%,
+            rgba(220, 10, 0, 0.15),
+            transparent 25%
+        );
+
+    mix-blend-mode: screen;
+    filter: blur(12px);
+    pointer-events: none;
+
+    animation: kkLavaFlow 12s ease-in-out infinite;
+}
+
+@keyframes kkLavaFlow {
+    0% {
+        transform: translateY(-3%);
+        opacity: 0.15;
+    }
+
+    35% {
+        opacity: 0.65;
+    }
+
+    70% {
+        transform: translateY(8%);
+        opacity: 0.45;
+    }
+
+    100% {
+        transform: translateY(12%);
+        opacity: 0;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .kkStadiumGlow,
+    .kkLavaGlow {
+        animation: none;
+        opacity: 0.3;
+    }
+}
