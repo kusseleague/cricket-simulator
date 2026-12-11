@@ -333,3 +333,27 @@
         animation: none;
     }
 }
+
+/* FASTER CLOUD MOVEMENT */
+
+.kkClouds {
+    animation: kkFastCloudDrift 5s linear infinite alternate;
+    filter: blur(8px);
+    opacity: 0.85;
+}
+
+@keyframes kkFastCloudDrift {
+    0% {
+        transform: translateX(-20%);
+    }
+
+    100% {
+        transform: translateX(20%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kkClouds {
+        animation: none;
+    }
+}
