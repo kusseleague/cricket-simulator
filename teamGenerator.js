@@ -720,6 +720,126 @@ function showSuperOverSelection(){
 
 }
 
+function confirmSuperOverSelection(){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending){
+        return;
+    }
+
+    const fixture =
+        tournamentFixtures[pending.fixtureIndex];
+
+    if(!fixture || fixture.played){
+        return;
+    }
+
+    const message = document.getElementById(
+        "superOverSelectionMessage"
+    );
+
+    function readSelection(squad, prefix){
+
+        const bat1 = document.getElementById(
+            prefix + "Bat1"
+        ).value;
+
+        const bat2 = document.getElementById(
+            prefix + "Bat2"
+        ).value;
+
+        const bat3 = document.getElementById(
+            prefix + "Bat3"
+        ).value;
+
+        const bowler = document.getElementById(
+            prefix + "Bowler"
+        ).value;
+
+        // All four selections must be completed
+
+        if(
+            bat1 === "" ||
+            bat2 === "" ||
+            bat3 === "" ||
+            bowler === ""
+        ){
+            return null;
+        }
+
+        // Three different batsmen required
+
+        if(new Set([bat1, bat2, bat3]).size !== 3){
+            return null;
+        }
+
+        const selectedBowler = squad[Number(bowler)];
+
+        if(
+            !selectedBowler ||
+            (
+                selectedBowler.role !== "Bowler" &&
+                selectedBowler.role !== "All Rounder"
+            )
+        ){
+            return null;
+        }
+
+        const batsmen = [
+            squad[Number(bat1)],
+            squad[Number(bat2)],
+            squad[Number(bat3)]
+        ];
+
+        if(batsmen.some(player => !player)){
+            return null;
+        }
+
+        return {
+
+            batsmen: batsmen,
+
+            bowler: selectedBowler
+
+        };
+
+    }
+
+    const selectionA = readSelection(teamA, "soA");
+
+    const selectionB = readSelection(teamB, "soB");
+
+    if(!selectionA || !selectionB){
+
+        message.innerHTML = `
+            <p style="color: red;">
+                ❌ Both teams must select three different
+                batsmen and one eligible bowler.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    pending.selectionA = selectionA;
+    pending.selectionB = selectionB;
+
+    message.innerHTML = `
+        <h3 style="color: limegreen;">
+            ✅ Super Over Teams Confirmed!
+        </h3>
+    `;
+
+    console.log(
+        "SUPER OVER SELECTIONS:",
+        pending.selectionA,
+        pending.selectionB
+    );
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
