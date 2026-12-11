@@ -4,15 +4,22 @@
 
 function kkHideMainMenu() {
     document.getElementById("kkMainMenu").hidden = true;
+    document.getElementById("kkBackButton").hidden = false;
 
     window.scrollTo(0, 0);
 }
 
-/* QUICK MATCH / TOURNAMENT / TRI-SERIES */
+function kkReturnToMenu() {
+    document.getElementById("kkMainMenu").hidden = false;
+    document.getElementById("kkBackButton").hidden = true;
+
+    window.scrollTo(0, 0);
+}
+
+/* GAME MODES */
 
 function kkOpenMode(mode) {
     switchStumpsMode(mode);
-
     kkHideMainMenu();
 }
 
@@ -20,6 +27,5 @@ function kkOpenMode(mode) {
 
 function kkOpenSuperOver() {
     openSuperOver();
-
     kkHideMainMenu();
 }
