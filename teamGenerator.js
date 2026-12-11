@@ -616,6 +616,110 @@ function initialiseKnockoutSuperOver(){
 
 }
 
+function showSuperOverSelection(){
+
+    const pending = pendingKnockoutSuperOver;
+
+    if(!pending){
+        return;
+    }
+
+    const fixture =
+        tournamentFixtures[pending.fixtureIndex];
+
+    if(!fixture || fixture.played){
+        return;
+    }
+
+    function createSelection(squad, prefix, teamName){
+
+        const battingOptions = squad.map((player, index) => `
+            <option value="${index}">
+                ${player.name}
+            </option>
+        `).join("");
+
+        const bowlingOptions = squad.map((player, index) => {
+
+            if(
+                player.role !== "Bowler" &&
+                player.role !== "All Rounder"
+            ){
+                return "";
+            }
+
+            return `
+                <option value="${index}">
+                    ${player.name}
+                </option>
+            `;
+
+        }).join("");
+
+        return `
+
+            <h3>${teamName}</h3>
+
+            Opening Batsman 1:
+            <select id="${prefix}Bat1">
+                <option value="">Select batsman</option>
+                ${battingOptions}
+            </select>
+
+            <br><br>
+
+            Opening Batsman 2:
+            <select id="${prefix}Bat2">
+                <option value="">Select batsman</option>
+                ${battingOptions}
+            </select>
+
+            <br><br>
+
+            Reserve Batsman:
+            <select id="${prefix}Bat3">
+                <option value="">Select batsman</option>
+                ${battingOptions}
+            </select>
+
+            <br><br>
+
+            Bowler:
+            <select id="${prefix}Bowler">
+                <option value="">Select bowler</option>
+                ${bowlingOptions}
+            </select>
+
+            <br><br>
+
+        `;
+
+    }
+
+    document.getElementById("scoreboard").innerHTML = `
+
+        <h2>🔥 SUPER OVER ${pending.round}</h2>
+
+        <h3>SELECT YOUR PLAYERS</h3>
+
+        ${createSelection(teamA, "soA", fixture.teamA.name)}
+
+        <hr>
+
+        ${createSelection(teamB, "soB", fixture.teamB.name)}
+
+        <hr>
+
+        <button onclick="confirmSuperOverSelection()">
+            🚀 Confirm Super Over Teams
+        </button>
+
+        <div id="superOverSelectionMessage"></div>
+
+    `;
+
+}
+
 function finishMatch(winnerTeam, secondInningsFinalScore){
 
     if(matchOver){
