@@ -1,1 +1,117 @@
+/* ==========================================
+   KWICK KRICK - CINEMATIC MENU EFFECTS
+   ========================================== */
 
+#kkMenuEffects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Keep menu content above the effects */
+
+#kkMainMenu .kkMenuTitle,
+#kkMainMenu .kkMenuButtons,
+#kkMainMenu .kkMenuFooter {
+    z-index: 5;
+}
+
+/* SLOW MOVING CLOUDS */
+
+.kkClouds {
+    position: absolute;
+    top: -15%;
+    left: -30%;
+    width: 160%;
+    height: 65%;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 40%,
+            rgba(160, 165, 175, 0.12),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 65% 30%,
+            rgba(130, 140, 150, 0.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 80% 65%,
+            rgba(180, 180, 185, 0.08),
+            transparent 35%
+        );
+
+    filter: blur(35px);
+
+    animation: kkCloudDrift 120s ease-in-out infinite alternate;
+}
+
+@keyframes kkCloudDrift {
+    0% {
+        transform: translateX(-10%);
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: translateX(15%);
+        opacity: 0.55;
+    }
+}
+
+/* DRIFTING MOUNTAIN FOG */
+
+.kkMountainFog {
+    position: absolute;
+    bottom: -5%;
+    left: -25%;
+    width: 150%;
+    height: 40%;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 50%,
+            rgba(160, 165, 170, 0.14),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 70% 65%,
+            rgba(120, 125, 135, 0.15),
+            transparent 45%
+        );
+
+    filter: blur(30px);
+
+    animation: kkFogDrift 60s ease-in-out infinite alternate;
+}
+
+@keyframes kkFogDrift {
+    0% {
+        transform: translateX(-12%) translateY(0);
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateX(12%) translateY(-5%);
+        opacity: 0.5;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .kkClouds,
+    .kkMountainFog {
+        animation: none;
+    }
+}
