@@ -1,8 +1,7 @@
-
 /*
  STUMPS CUSTOM TEAM LOGOS v1.1
- Logo upload during Playing XI selection
- Standalone add-on — does not modify teamGenerator.js
+ Logo upload during Playing XI selection.
+ Standalone add-on — does not modify teamGenerator.js.
 */
 
 (() => {
@@ -25,8 +24,25 @@
         return String(name || "").trim().toLowerCase();
     }
 
+    function customLogo(name) {
+
+        const team = typeof tournamentTeams !== "undefined"
+            ? tournamentTeams.find(t => logoKey(t.name) === logoKey(name))
+            : null;
+
+        return team && Object.prototype.hasOwnProperty.call(team, "logo")
+            ? (team.logo || "")
+            : (savedLogos[logoKey(name)] || "");
+    }
+
+    window.stumpsTeamCustomLogo = customLogo;
+
     function getLogo(name) {
-        return savedLogos[logoKey(name)] || "";
+
+        return customLogo(name)
+            || window.kkDefaultTeamLogo?.(name)
+            || "";
+
     }
 
     function getTournamentTeam(index) {
@@ -189,6 +205,18 @@
 
         if (!key) return false;
 
+        const team = typeof tournamentTeams !== "undefined"
+            ? tournamentTeams.find(t => logoKey(t.name) === key)
+            : null;
+
+        if (team) {
+
+            team.logo = imageData;
+
+            window.stumpsTournamentSaves?.save(true);
+
+        }
+
         const previous = savedLogos[key];
 
         savedLogos[key] = imageData;
@@ -210,7 +238,10 @@
                 savedLogos[key] = previous;
             }
 
+            if (team) return true;
+
             alert("Logo storage is full. Try a smaller image.");
+
             return false;
 
         }
@@ -265,9 +296,10 @@
         input.accept = "image/png,image/jpeg,image/webp";
 
         const status = document.createElement("p");
-        status.textContent = existingLogo
+
+        status.textContent = customLogo(team.name)
             ? "✅ Logo already saved"
-            : "Optional — PNG, JPG or WebP";
+            : "Default crest active — upload a PNG, JPG or WebP to customise";
 
         input.addEventListener("change", async () => {
 
@@ -282,7 +314,9 @@
             ].includes(file.type)) {
 
                 alert("Please upload a PNG, JPG or WebP image.");
+
                 input.value = "";
+
                 return;
 
             }
@@ -342,19 +376,24 @@
         if (imageData) {
 
             visual = document.createElement("img");
+
             visual.src = imageData;
             visual.alt = name + " logo";
 
         } else {
 
             visual = document.createElement("div");
+
             visual.className = "stumpsLogoPlaceholder";
+
             visual.textContent = "🛡️";
 
         }
 
         const title = document.createElement("div");
+
         title.className = "stumpsLogoName";
+
         title.textContent = name;
 
         container.append(visual, title);
@@ -380,6 +419,7 @@
         if (!panel) {
 
             panel = document.createElement("div");
+
             panel.id = "stumpsLogoMatchup";
 
             controls.before(panel);
@@ -387,7 +427,9 @@
         }
 
         const vs = document.createElement("div");
+
         vs.className = "stumpsLogoVS";
+
         vs.textContent = "VS";
 
         panel.replaceChildren(
