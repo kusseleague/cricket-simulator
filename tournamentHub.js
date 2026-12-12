@@ -1793,3 +1793,291 @@
   document.addEventListener('DOMContentLoaded',install);
 
 })();
+
+
+
+
+// KWICK KRICK — CINEMATIC VENUE TOUR
+
+(() => {
+
+  const venues = [
+    ['Chennai','FADED CHENNAI.jpg','#facc15'],
+    ['Mumbai','FADED MUMBAI.jpeg','#2583ed'],
+    ['Chandigarh','FADED CHANDIGARH.jpeg','#e53935'],
+    ['Dubai','FADED DUBAI.jpg','#c9a05a'],
+    ['Kolkata','FADED KOLKATA.png','#A020F0'],
+    ['Melbourne','FADED MELBOURNE.jpg','#24d17b'],
+    ['Abu Dhabi','FADED ABU DHABI.jpg','#ffffff'],
+    ['Cape Town','capetownevening.webp','#7CFC00'],
+    ['Milano','FADED MILANO.jpg','#8b4545'],
+    ['Brisbane','BRISBANE FADED.jpg','#35d6c2'],
+    ['Johannesburg','johannesburgstadium.jpg','#BFFF00'],
+    ['New York','NEWYORKFADED.jpg','#808080']
+  ];
+
+  function installTour() {
+
+    const home = document.querySelector(
+      '#kkTournamentUI [data-kk-screen="home"]'
+    );
+
+    const hero = home?.querySelector('.kkHubHero');
+
+    if (!hero || hero.querySelector('.kkTourVenue')) return;
+
+    const root = document.documentElement;
+    const body = document.body;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const style = document.createElement('style');
+
+    style.textContent = `
+
+      html.kkTourActive {
+        --accent: var(--kkTourColour) !important;
+        --accent-glow: color-mix(in srgb,var(--kkTourColour) 25%,transparent) !important;
+      }
+
+      html.kkTourActive body.kk-tournament-mode {
+        --kk-hub-accent:var(--kkTourColour);
+      }
+
+      html.kkTourActive body.kk-tournament-mode::before {
+        background-image:
+          radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--kkTourColour) 25%,transparent),transparent 65%),
+          linear-gradient(180deg,#050910a8,#081016 95%),
+          var(--kkTourPhoto);
+        background-size:cover;
+        opacity:.52;
+      }
+
+      html.kkTourActive #stumpsHud {
+        opacity:.38;
+      }
+
+      #kkTournamentUI .kkHubHero {
+        isolation:isolate;
+      }
+
+      #kkTournamentUI .kkHubHero > :not(.kkTourSlide):not(.kkTourVenue) {
+        position:relative;
+        z-index:2;
+      }
+
+      #kkTournamentUI .kkTourSlide {
+        position:absolute;
+        inset:0;
+        z-index:1;
+        pointer-events:none;
+        background-position:center;
+        background-size:cover;
+        clip-path:inset(0 0 0 100%);
+        transition:clip-path .42s ease-in-out;
+      }
+
+      #kkTournamentUI .kkTourSlide.show {
+        clip-path:inset(0);
+      }
+
+      html.kkTourActive #kkTournamentUI .kkHubHero::after {
+        z-index:3;
+        height:4px;
+        background:linear-gradient(90deg,var(--kkTourColour),transparent 90%);
+        box-shadow:0 0 22px var(--kkTourColour);
+      }
+
+      #kkTournamentUI .kkTourVenue {
+        position:absolute;
+        right:18px;
+        bottom:18px;
+        z-index:3;
+        padding:7px 12px;
+        background:#0a101dbb;
+        border:1px solid var(--kkTourColour,#f6ba4b);
+        border-radius:6px;
+        color:var(--kkTourColour,#f6ba4b);
+        font:700 11px Orbitron,sans-serif;
+        letter-spacing:.12em;
+        text-transform:uppercase;
+      }
+
+      html.kkTourActive #kkTournamentUI .kkModeCard:hover {
+        border-color:var(--kkTourColour);
+        box-shadow:0 0 22px color-mix(in srgb,var(--kkTourColour) 22%,transparent);
+      }
+
+      html.kkTourActive #kkTournamentUI .kkModeCard .kkModeIcon,
+      html.kkTourActive #kkTournamentUI .kkModeCard .kkArrow {
+        color:var(--kkTourColour);
+      }
+
+      @media(max-width:650px) {
+        #kkTournamentUI .kkTourVenue {
+          display:none;
+        }
+      }
+
+    `;
+
+    document.head.append(style);
+
+    const label = document.createElement('span');
+
+    label.className = 'kkTourVenue';
+
+    hero.append(label);
+
+    let timer = null;
+    let cleanup = null;
+    let nextIndex = 1;
+    let preload = null;
+    let active = false;
+
+    const photo = v =>
+      'url("' + encodeURI(v[1]) + '")';
+
+    const background = v =>
+      'linear-gradient(90deg,#0a101eea 0%,#0a101eab 45%,#0a101e0b 100%),' + photo(v);
+
+    function colour(v) {
+
+      root.style.setProperty('--kkTourColour', v[2]);
+
+      root.style.setProperty('--kkTourPhoto', photo(v));
+
+      label.textContent = 'VENUE / ' + v[0];
+
+    }
+
+    function prepareNext() {
+
+      preload = new Image();
+
+      preload.src = encodeURI(venues[nextIndex][1]);
+
+    }
+
+    function swipe() {
+
+      if (!active || !preload?.complete) return;
+
+      const v = venues[nextIndex];
+
+      nextIndex = (nextIndex + 1) % venues.length;
+
+      if (!preload.naturalWidth) {
+
+        prepareNext();
+
+        return;
+
+      }
+
+      const slide = document.createElement('div');
+
+      slide.className = 'kkTourSlide';
+
+      slide.style.backgroundImage = background(v);
+
+      hero.prepend(slide);
+
+      slide.getBoundingClientRect();
+
+      slide.classList.add('show');
+
+      colour(v);
+
+      cleanup = setTimeout(() => {
+
+        hero.style.backgroundImage = background(v);
+
+        slide.remove();
+
+        cleanup = null;
+
+      }, 450);
+
+      prepareNext();
+
+    }
+
+    function sync() {
+
+      const visible =
+        body.classList.contains('kk-tournament-mode')
+        && !home.hidden
+        && !document.hidden;
+
+      if (visible === active) return;
+
+      active = visible;
+
+      root.classList.toggle('kkTourActive', active);
+
+      if (active) {
+
+        nextIndex = 1;
+
+        hero.style.backgroundImage = background(venues[0]);
+
+        colour(venues[0]);
+
+        if (!reduced.matches) {
+
+          prepareNext();
+
+          timer = setInterval(swipe, 3000);
+
+        }
+
+      } else {
+
+        clearInterval(timer);
+
+        clearTimeout(cleanup);
+
+        timer = cleanup = null;
+
+        hero.querySelectorAll('.kkTourSlide')
+          .forEach(s => s.remove());
+
+        hero.style.removeProperty('background-image');
+
+        root.style.removeProperty('--kkTourColour');
+
+        root.style.removeProperty('--kkTourPhoto');
+
+      }
+
+    }
+
+    const observer = new MutationObserver(sync);
+
+    observer.observe(home, {
+      attributes:true,
+      attributeFilter:['hidden']
+    });
+
+    observer.observe(body, {
+      attributes:true,
+      attributeFilter:['class']
+    });
+
+    document.addEventListener('visibilitychange', sync);
+
+    sync();
+
+  }
+
+  if (document.readyState === 'loading') {
+
+    document.addEventListener('DOMContentLoaded', installTour);
+
+  } else {
+
+    installTour();
+
+  }
+
+})();
