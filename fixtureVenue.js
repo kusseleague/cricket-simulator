@@ -1,4 +1,3 @@
-
 /*
  STUMPS — AUTOMATIC FIXTURE STADIUMS v1.0
 
@@ -13,7 +12,6 @@
 (() => {
     "use strict";
 
-    // Existing stadium themes in Stumps
     const STADIUMS = [
         ["chandigarh", "Chandigarh / Mohali"],
         ["chennai", "Chennai"],
@@ -34,8 +32,11 @@
 
     function getStadiums() {
 
-        // Prefer the simulator's actual stadium options.
         const mainSelect = $("venueSelect");
+
+        const selectedPool = window.kkVenueOptions?.();
+
+        if (selectedPool?.length) return selectedPool;
 
         if (mainSelect && mainSelect.options.length) {
 
@@ -61,7 +62,6 @@
 
         const select = document.createElement("select");
 
-        // Preserve the original field's ID.
         select.id = input.id;
 
         if (input.dataset.field) {
@@ -93,6 +93,7 @@
         });
 
         // Preserve previously saved selections.
+
         const matching = stadiums.find(([value, label]) =>
             value.toLowerCase() === selected.toLowerCase() ||
             label.toLowerCase() === selected.toLowerCase()
@@ -104,7 +105,6 @@
 
         } else if (selected) {
 
-            // Preserve any older custom stadium name.
             const oldOption = document.createElement("option");
 
             oldOption.value = selected;
@@ -124,10 +124,8 @@
 
         if (!panel) return;
 
-        // Manual fixture creation dropdown.
         makeDropdown($("stumpsSchedulerNewVenue"));
 
-        // Stadium dropdown for every existing fixture.
         panel.querySelectorAll(
             'input[data-field="venue"]'
         ).forEach(makeDropdown);
@@ -142,8 +140,6 @@
 
         upgradeDropdowns();
 
-        // The scheduler rebuilds its HTML after updates.
-        // Upgrade new text inputs whenever that happens.
         const observer = new MutationObserver(() => {
 
             upgradeDropdowns();
@@ -202,14 +198,13 @@
         }
 
         // Change the main stadium selector.
+
         mainSelect.value = matchingOption.value;
 
-        // Notify any existing venue-change listeners.
         mainSelect.dispatchEvent(
             new Event("change", { bubbles: true })
         );
 
-        // Also support the existing theme function.
         if (typeof applyVenueTheme === "function") {
 
             applyVenueTheme(matchingOption.value);
@@ -238,7 +233,6 @@
 
         window.playTournamentMatch = function(index) {
 
-            // Validate the fixture before switching venues.
             const fixture =
                 typeof tournamentFixtures !== "undefined"
                 ? tournamentFixtures[index]
@@ -256,6 +250,7 @@
             }
 
             // Continue with the original match engine.
+
             return original.apply(this, arguments);
 
         };
@@ -270,7 +265,6 @@
             return;
         }
 
-        // Retry when the scheduler panel is created.
         const observer = new MutationObserver(() => {
 
             if (installDropdownWatcher()) {
