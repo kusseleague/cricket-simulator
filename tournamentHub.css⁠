@@ -1,1 +1,1335 @@
+/* KWICK KRICK — TOURNAMENT EXPERIENCE */
 
+body.kk-tournament-mode {
+    --kk-hub-accent:#f6ba4b;
+    --kk-ink:#f1f4fa;
+    --kk-dim:#a5b1c0;
+    padding:20px clamp(14px,4vw,64px) 60px;
+    background:#081016;
+}
+
+body.kk-tournament-mode::before {
+    background-image:linear-gradient(180deg,rgba(5,9,16,.65),#081016 95%),var(--stadium-image);
+    background-position:center;
+    opacity:.42;
+}
+
+body.kk-tournament-mode #stumpsHud{opacity:.22}
+body.kk-tournament-mode > .kk-legacy-chrome{display:none!important}
+
+body.kk-tournament-mode #kkBackButton{
+    position:relative;
+    margin:0 0 12px;
+    z-index:10;
+    background:#101a25;
+    color:#eff2fa;
+    border-color:#334455;
+    box-shadow:none;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+body.kk-tournament-mode #tournamentSetup{
+    --accent:var(--kk-hub-accent);
+    --accent-dark:#a5782e;
+    --accent-glow:#f6ba4b25;
+    --green:var(--kk-hub-accent);
+    --green-light:var(--kk-hub-accent);
+    --border:#26384a;
+    max-width:1240px;
+    margin:0 auto;
+    padding:0;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    color:var(--kk-ink);
+    font-family:Inter,"Segoe UI",sans-serif;
+}
+
+#kkTournamentUI [hidden],
+#kkTournamentUI [data-kk-panel][hidden],
+#kkTournamentUI .kkWizardStep[hidden]{
+    display:none!important
+}
+
+#kkTournamentUI *{box-sizing:border-box}
+
+#kkTournamentUI h1,
+#kkTournamentUI h2,
+#kkTournamentUI h3,
+#kkTournamentUI p{
+    margin:0;
+    color:inherit
+}
+
+#kkTournamentUI h1,
+#kkTournamentUI h2,
+#kkTournamentUI .kkDisplay{
+    font-family:Orbitron,"Segoe UI",sans-serif;
+    font-weight:800;
+    letter-spacing:.02em;
+    text-shadow:none
+}
+
+#kkTournamentUI h1{
+    font-size:clamp(29px,5vw,58px);
+    line-height:1.05;
+    text-align:left
+}
+
+#kkTournamentUI h2{
+    font-size:clamp(20px,3vw,31px);
+    line-height:1.25
+}
+
+#kkTournamentUI h3{
+    font-size:16px;
+    line-height:1.25
+}
+
+#kkTournamentUI p{
+    color:var(--kk-dim);
+    font-size:14px
+}
+
+#kkTournamentUI .kkEyebrow,.kkMatchEyebrow{
+    font:700 10px/1.5 Orbitron,"Segoe UI",sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.19em;
+    color:var(--kk-hub-accent,#f6ba4b)
+}
+
+#kkTournamentUI .kkHubBar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:12px 0 17px;
+    border-bottom:1px solid #26384a;
+    margin-bottom:24px
+}
+
+#kkTournamentUI .kkHubBrand{
+    font:800 13px Orbitron,sans-serif;
+    letter-spacing:.14em;
+    color:white
+}
+
+#kkTournamentUI .kkHubTag{
+    font-size:11px;
+    color:#9eabb9;
+    letter-spacing:.12em
+}
+
+#kkTournamentUI .kkHubHero{
+    position:relative;
+    min-height:240px;
+    overflow:hidden;
+    border:1px solid #334153;
+    border-radius:18px;
+    padding:clamp(22px,5vw,58px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:14px;
+    background:linear-gradient(90deg,#0a101eea 0%,#0a101eab 45%,#0a101e0b 100%),url("FADED CHENNAI.jpg") center 50%/cover no-repeat;
+    box-shadow:0 24px 70px #0005
+}
+
+#kkTournamentUI .kkHubHero::after{
+    position:absolute;
+    content:"";
+    bottom:0;
+    left:0;
+    right:0;
+    height:4px;
+    background:linear-gradient(90deg,#f6ba4b,transparent 70%)
+}
+
+#kkTournamentUI .kkHubHero p{
+    max-width:550px;
+    color:#e4e8ef;
+    font-size:14px
+}
+
+#kkTournamentUI .kkHomeCards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin:18px 0
+}
+
+#kkTournamentUI button{
+    font-family:inherit;
+    max-width:100%;
+    margin:0;
+    box-shadow:none;
+    text-align:center
+}
+
+#kkTournamentUI button:focus-visible{
+    outline:3px solid #f6ba4b;
+    outline-offset:3px
+}
+
+#kkTournamentUI .kkModeCard{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    text-align:left;
+    position:relative;
+    min-height:164px;
+    overflow:hidden;
+    padding:24px;
+    border:1px solid #34465c;
+    border-radius:15px;
+    background:linear-gradient(118deg,#1a293a,#111a25 74%);
+    color:white;
+    transition:transform .2s,border-color .2s,background .2s
+}
+
+#kkTournamentUI .kkModeCard:hover{
+    border-color:#f6ba4b;
+    background:linear-gradient(118deg,#263d53,#141e2c);
+    transform:translateY(-3px);
+    filter:none
+}
+
+#kkTournamentUI .kkModeIcon{
+    font-size:33px;
+    color:#f6ba4b;
+    background:#f6ba4b13;
+    width:62px;
+    height:62px;
+    flex:none;
+    border:1px solid #f6ba4b40;
+    display:grid;
+    place-items:center;
+    border-radius:14px
+}
+
+#kkTournamentUI .kkModeCard strong{
+    display:block;
+    font:800 clamp(16px,2.2vw,23px) Orbitron,sans-serif;
+    line-height:1.3
+}
+
+#kkTournamentUI .kkModeCard small{
+    display:block;
+    color:#b3bfcc;
+    font-size:13px;
+    line-height:1.45;
+    margin-top:9px;
+    font-weight:500
+}
+
+#kkTournamentUI .kkArrow{
+    margin-left:auto;
+    color:#f6ba4b;
+    font-size:24px;
+    font-weight:400
+}
+
+#kkTournamentUI .kkVipCard{
+    min-height:98px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    text-align:left;
+    padding:20px 24px;
+    border:1px solid #665331;
+    color:#f7d384;
+    background:linear-gradient(110deg,#242014,#17181d);
+    border-radius:14px
+}
+
+#kkTournamentUI .kkVipCard strong{
+    display:block;
+    font:800 19px Orbitron,sans-serif
+}
+
+#kkTournamentUI .kkVipCard small{
+    display:block;
+    color:#bcaf8c;
+    margin-top:5px;
+    font-size:12px
+}
+
+#kkTournamentUI .kkLock{
+    margin-left:auto;
+    font-size:11px;
+    letter-spacing:.12em;
+    font-weight:800;
+    color:#f7d384;
+    border:1px solid #6b5630;
+    border-radius:7px;
+    padding:7px 10px
+}
+
+#kkTournamentUI .kkPanel{
+    background:linear-gradient(145deg,#111a26,#0c141e);
+    border:1px solid #293b50;
+    border-radius:16px;
+    padding:clamp(18px,3vw,30px);
+    margin:16px 0
+}
+
+#kkTournamentUI .kkPanelLead{
+    margin-top:8px;
+    max-width:720px
+}
+
+#kkTournamentUI .kkSectionHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    margin-bottom:20px
+}
+
+#kkTournamentUI .kkSectionHead p{margin-top:6px}
+
+#kkTournamentUI .kkBtn{
+    background:#f6ba4b;
+    color:#111723;
+    border:1px solid #f6ba4b;
+    border-radius:8px;
+    padding:12px 18px;
+    font-weight:800;
+    font-size:13px;
+    white-space:normal
+}
+
+#kkTournamentUI .kkBtn:hover{
+    background:#ffd17a;
+    filter:none
+}
+
+#kkTournamentUI .kkBtn.ghost{
+    background:#142231;
+    color:#e2e7ee;
+    border-color:#34485b
+}
+
+#kkTournamentUI .kkBtn.ghost:hover{
+    background:#213346;
+    border-color:#f6ba4b
+}
+
+#kkTournamentUI .kkBtn:disabled{
+    opacity:.42;
+    cursor:not-allowed;
+    transform:none
+}
+
+#kkTournamentUI .kkStepRail{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    margin:22px 0
+}
+
+#kkTournamentUI .kkStepRail span{
+    border-bottom:3px solid #344254;
+    padding:8px 0;
+    letter-spacing:.09em;
+    font-weight:800;
+    color:#77889a;
+    font-size:11px
+}
+
+#kkTournamentUI .kkStepRail span.active{
+    color:#f6ba4b;
+    border-color:#f6ba4b
+}
+
+#kkTournamentUI .kkStepRail span.done{
+    color:#d9e0e8;
+    border-color:#8b6831
+}
+
+#kkTournamentUI .kkToolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:16px 0
+}
+
+#kkTournamentUI .kkToolbarGroup{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    flex-wrap:wrap
+}
+
+/* VENUE SELECTION */
+
+#kkTournamentUI .kkVenueGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:11px;
+    max-height:min(62vh,650px);
+    overflow:auto;
+    padding:3px 6px 8px 3px;
+    scrollbar-color:#44566b transparent
+}
+
+#kkTournamentUI .kkVenueCard{
+    position:relative;
+    display:block;
+    overflow:hidden;
+    min-height:112px;
+    aspect-ratio:16/10;
+    background:#152234;
+    border:2px solid #2d3c4d;
+    border-radius:10px;
+    padding:0;
+    text-align:left;
+    cursor:pointer;
+    transition:border-color .17s,transform .17s
+}
+
+#kkTournamentUI .kkVenueCard img{
+    width:100%;
+    height:100%;
+    position:absolute;
+    inset:0;
+    object-fit:cover
+}
+
+#kkTournamentUI .kkVenueCard .kkVenueShade{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg,#080e18f2 0%,#08101d65 44%,#0000 100%)
+}
+
+#kkTournamentUI .kkVenueCard strong{
+    position:absolute;
+    bottom:9px;
+    left:10px;
+    right:9px;
+    color:white;
+    font-size:12px;
+    font-weight:800;
+    line-height:1.3;
+    text-shadow:0 1px 4px black
+}
+
+#kkTournamentUI .kkVenueCard input{
+    position:absolute;
+    right:8px;
+    top:7px;
+    margin:0;
+    width:18px;
+    height:18px;
+    accent-color:#f6ba4b;
+    z-index:2
+}
+
+#kkTournamentUI .kkVenueCard:has(input:checked){
+    border-color:#f6ba4b;
+    box-shadow:0 0 0 1px #f6ba4b40
+}
+
+#kkTournamentUI .kkVenueCard:has(input:focus-visible){
+    outline:3px solid #f6ba4b;
+    outline-offset:1px
+}
+
+#kkTournamentUI .kkWizardFoot{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    border-top:1px solid #304052;
+    padding-top:18px;
+    margin-top:22px
+}
+
+/* TEAM SELECTION */
+
+#kkTournamentUI .kkCountGrid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+    margin:20px 0
+}
+
+#kkTournamentUI .kkCountBtn,
+#kkTournamentUI .kkFormatBtn{
+    background:#152232;
+    border:1px solid #34465a;
+    color:#e9eef6;
+    padding:14px 10px;
+    border-radius:10px;
+    font-weight:700
+}
+
+#kkTournamentUI .kkCountBtn b{
+    font:800 26px Orbitron,sans-serif;
+    display:block
+}
+
+#kkTournamentUI .kkCountBtn small{
+    font-size:10px;
+    color:#a9b8c7;
+    letter-spacing:.1em
+}
+
+#kkTournamentUI .kkCountBtn[aria-pressed="true"],
+#kkTournamentUI .kkFormatBtn[aria-pressed="true"]{
+    background:#2a281e;
+    color:#ffd17a;
+    border-color:#f6ba4b
+}
+
+#kkTournamentUI .kkTeamNameGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px
+}
+
+#kkTournamentUI .kkTeamNameCard{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#14202d;
+    border:1px solid #293b50;
+    border-radius:10px;
+    padding:12px
+}
+
+#kkTournamentUI .kkTeamNameCard label{
+    font-weight:700;
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#a9b8c7;
+    display:block;
+    margin:0 0 5px
+}
+
+#kkTournamentUI .kkTeamNameCard .kkField{
+    flex:1;
+    min-width:0
+}
+
+#kkTournamentUI input:not([type=checkbox]),
+#kkTournamentUI select{
+    width:100%;
+    min-width:0;
+    background:#0c1420;
+    border:1px solid #34495d;
+    border-radius:8px;
+    color:#fff;
+    font:inherit;
+    font-size:13px;
+    padding:11px 12px;
+    margin:0
+}
+
+#kkTournamentUI .kkTeamBadge{
+    width:46px;
+    height:46px;
+    flex:none;
+    object-fit:contain;
+    display:block
+}
+
+#kkTournamentUI .kkFormats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin:14px 0 22px
+}
+
+#kkTournamentUI .kkFormatBtn{
+    text-align:left;
+    padding:20px
+}
+
+#kkTournamentUI .kkFormatBtn strong{
+    display:block;
+    font:800 16px Orbitron,sans-serif
+}
+
+#kkTournamentUI .kkFormatBtn small{
+    display:block;
+    font-size:12px;
+    color:#b7c3cf;
+    margin-top:8px;
+    line-height:1.5;
+    font-weight:500
+}
+
+#kkTournamentUI .kkInfoStrip{
+    padding:15px 18px;
+    border:1px solid #695731;
+    background:#f6ba4b0c;
+    border-radius:9px;
+    color:#eecb84;
+    font-size:13px
+}
+
+#kkTournamentUI .kkError{
+    color:#ffadad!important;
+    font-size:13px;
+    min-height:19px;
+    margin-top:12px
+}
+
+/* CONTINUE TOURNAMENT */
+
+#kkTournamentUI .kkUploadBox{
+    border:2px dashed #506175;
+    background:#152231;
+    border-radius:14px;
+    display:grid;
+    justify-items:center;
+    gap:14px;
+    text-align:center;
+    padding:40px 24px;
+    margin:18px 0;
+    cursor:pointer
+}
+
+#kkTournamentUI .kkUploadBox:hover{
+    border-color:#f6ba4b
+}
+
+#kkTournamentUI .kkUploadBox strong{
+    font:800 17px Orbitron,sans-serif;
+    color:white
+}
+
+#kkTournamentUI .kkUploadBox input{max-width:320px}
+
+#kkTournamentUI .kkUploadIcon{
+    font-size:34px;
+    color:#f6ba4b
+}
+
+#kkTournamentUI .kkLocalSaves{margin-top:16px}
+
+#kkTournamentUI details{
+    background:#101c28;
+    border:1px solid #34465a;
+    padding:14px;
+    border-radius:10px;
+    margin:10px 0
+}
+
+#kkTournamentUI details summary{
+    cursor:pointer;
+    color:#cbd5e3;
+    font-weight:700;
+    font-size:13px
+}
+
+#kkTournamentUI .kkLocalSaves button,
+#kkTournamentUI .kkLocalSaves input{margin:4px}
+
+#kkTournamentUI .kkLocalSaves input{max-width:340px}
+
+#kkTournamentUI #stumpsSaveStatus{
+    margin:10px 0;
+    min-height:20px
+}
+
+/* VIP AREA */
+
+#kkTournamentUI .kkVipForm{
+    max-width:490px;
+    margin:30px auto;
+    display:grid;
+    gap:14px;
+    text-align:center
+}
+
+#kkTournamentUI .kkVipForm input{
+    font-size:17px;
+    text-align:center;
+    letter-spacing:.1em
+}
+
+#kkTournamentUI .kkVipForm .kkEyebrow{
+    margin-top:20px
+}
+
+/* TOURNAMENT DASHBOARD */
+
+#kkTournamentUI .kkDashHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    padding:22px 28px;
+    border:1px solid #33465c;
+    background:linear-gradient(110deg,#1d2b3d,#111925);
+    border-radius:14px
+}
+
+#kkTournamentUI .kkDashHead h2{margin:6px 0}
+#kkTournamentUI .kkDashHead p{font-size:12px}
+
+#kkTournamentUI .kkProgressGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:14px 0
+}
+
+#kkTournamentUI .kkMetric{
+    border:1px solid #293a4d;
+    background:#111d29;
+    border-radius:10px;
+    padding:14px 16px
+}
+
+#kkTournamentUI .kkMetric span{
+    font-size:10px;
+    color:#aebbc9;
+    letter-spacing:.09em;
+    font-weight:700;
+    text-transform:uppercase
+}
+
+#kkTournamentUI .kkMetric strong{
+    display:block;
+    font:800 24px Orbitron,sans-serif;
+    color:#fff;
+    margin:4px 0
+}
+
+#kkTournamentUI .kkProgressBar{
+    margin-top:7px;
+    height:4px;
+    border-radius:5px;
+    background:#2d3b4a;
+    overflow:hidden
+}
+
+#kkTournamentUI .kkProgressBar i{
+    display:block;
+    height:100%;
+    background:#f6ba4b;
+    border-radius:5px;
+    transition:width .2s
+}
+
+#kkTournamentUI .kkTabRail{
+    display:flex;
+    gap:3px;
+    border-bottom:1px solid #344257;
+    margin:20px 0 16px;
+    overflow-x:auto
+}
+
+#kkTournamentUI .kkTabRail button{
+    flex:1;
+    min-width:100px;
+    padding:13px 10px;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    border-bottom:3px solid transparent;
+    color:#aab8c7;
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:.05em
+}
+
+#kkTournamentUI .kkTabRail button[aria-selected="true"]{
+    color:#f6ba4b;
+    background:#f6ba4b0e;
+    border-bottom-color:#f6ba4b
+}
+
+#kkTournamentUI .kkTabRail button:hover{
+    transform:none;
+    color:#fff
+}
+
+#kkTournamentUI #tournamentTeamsArea,
+#kkTournamentUI #pointsTableArea,
+#kkTournamentUI #fixtureArea{
+    margin:0;
+    padding:0
+}
+
+#kkTournamentUI #tournamentTeamsArea h2,
+#kkTournamentUI #pointsTableArea h2,
+#kkTournamentUI #fixtureArea h2{
+    font-size:20px;
+    margin-bottom:16px
+}
+
+#kkTournamentUI .kkSquadGrid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px
+}
+
+#kkTournamentUI .kkSquadCard{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    border:1px solid #33465a;
+    border-radius:12px;
+    background:#12202e;
+    padding:17px
+}
+
+#kkTournamentUI .kkSquadCard .kkTeamBadge{
+    width:62px;
+    height:62px
+}
+
+#kkTournamentUI .kkSquadCard h3{margin-bottom:5px}
+#kkTournamentUI .kkSquadCard .kkBtn{margin-left:auto}
+
+#kkTournamentUI .kkSquadCard .kkRosterText{
+    color:#a7b6c5;
+    font-size:11px
+}
+
+#kkTournamentUI #tournamentPlayerList{
+    max-height:58vh;
+    overflow-y:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:7px
+}
+
+#kkTournamentUI #tournamentPlayerList button{
+    width:100%;
+    background:#18293a;
+    border:1px solid #354b5e;
+    color:#e9edf4;
+    padding:10px 12px;
+    border-radius:7px;
+    text-align:left;
+    font-size:12px
+}
+
+#kkTournamentUI #tournamentPlayerList button:disabled{
+    opacity:.35;
+    cursor:not-allowed
+}
+
+/* STANDINGS */
+
+#kkTournamentUI #pointsTableArea{overflow-x:auto}
+
+#kkTournamentUI #pointsTableArea .stumpsPointsTable{
+    max-width:none!important;
+    min-width:620px;
+    table-layout:auto!important;
+    border-spacing:0 6px!important;
+    font-family:Inter,"Segoe UI",sans-serif
+}
+
+#kkTournamentUI #pointsTableArea .stumpsPointsTable th{
+    color:#f6ba4b!important;
+    background:#111d29!important;
+    width:auto!important;
+    padding:12px 9px!important
+}
+
+#kkTournamentUI #pointsTableArea .stumpsPointsTable td{
+    background:#182635!important;
+    color:#eef2f7!important;
+    width:auto!important;
+    padding:12px 9px!important;
+    border:0!important
+}
+
+#kkTournamentUI #pointsTableArea .stumpsTableLogo{
+    width:32px;
+    height:32px
+}
+
+#kkTournamentUI #pointsTableArea .stumpsTableLogo img{
+    width:32px;
+    height:32px;
+    object-fit:contain
+}
+
+/* SCHEDULER */
+
+#kkTournamentUI #stumpsFixtureScheduler{
+    color:#e9eef8!important;
+    background:#101c28!important;
+    border-color:#34465a!important;
+    margin:0!important
+}
+
+#kkTournamentUI #stumpsFixtureScheduler .stumps-sched-fixture{
+    background:#142333!important;
+    border-color:#31495b!important
+}
+
+#kkTournamentUI #stumpsFixtureScheduler button{
+    background:#1c3042;
+    color:#f4e3bc;
+    border-color:#45576c;
+    font-size:12px
+}
+
+#kkTournamentUI #stumpsFixtureScheduler input,
+#kkTournamentUI #stumpsFixtureScheduler select{
+    background:#0d1925;
+    border-color:#344b5e
+}
+
+/* FIXTURE CARDS */
+
+#kkTournamentUI .kkFixtureFilter{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+    flex-wrap:wrap
+}
+
+#kkTournamentUI .kkFixtureFilter button{
+    padding:8px 13px;
+    font-size:11px;
+    background:#182636;
+    color:#b6c5d4;
+    border-radius:8px;
+    border:1px solid #34465a
+}
+
+#kkTournamentUI .kkFixtureFilter button[aria-pressed=true]{
+    border-color:#f6ba4b;
+    color:#f6ba4b;
+    background:#342b1c
+}
+
+#kkTournamentUI .kkFixtureCard{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 150px;
+    align-items:center;
+    gap:10px;
+    margin:0 0 12px;
+    overflow:hidden;
+    min-height:123px;
+    background:#11202d;
+    border:1px solid #33465a;
+    border-radius:12px
+}
+
+#kkTournamentUI .kkFixtureCard[hidden]{display:none!important}
+
+#kkTournamentUI .kkFixtureCard.kkNextFixture{
+    border-color:#e5b34e;
+    box-shadow:0 0 18px #f6ba4b19
+}
+
+#kkTournamentUI .kkFixtureVenue{
+    position:relative;
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
+    padding:12px;
+    min-width:0;
+    background:#18212d
+}
+
+#kkTournamentUI .kkFixtureVenue img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+
+#kkTournamentUI .kkFixtureVenue::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg,#07101bbd,#0b14206b 40%,#0b1420e8)
+}
+
+#kkTournamentUI .kkFixtureVenue span,
+#kkTournamentUI .kkFixtureVenue strong{
+    position:relative;
+    z-index:1;
+    text-shadow:0 1px 5px black;
+    line-height:1.2
+}
+
+#kkTournamentUI .kkFixtureVenue span{
+    font:700 10px Orbitron,sans-serif;
+    color:#f5d598;
+    letter-spacing:.07em
+}
+
+#kkTournamentUI .kkFixtureVenue strong{
+    font:800 14px Inter,sans-serif;
+    overflow-wrap:anywhere
+}
+
+#kkTournamentUI .kkFixtureVenue small{
+    color:#c6d0dc;
+    display:block;
+    margin-top:4px;
+    font-size:10px;
+    font-weight:500
+}
+
+#kkTournamentUI .kkFixtureMatchup{
+    display:grid;
+    grid-template-columns:1fr 38px 1fr;
+    align-items:center;
+    text-align:center;
+    gap:9px;
+    padding:12px 3px
+}
+
+#kkTournamentUI .kkFixtureTeam{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    min-width:0
+}
+
+#kkTournamentUI .kkFixtureTeam img{
+    width:53px;
+    height:53px;
+    object-fit:contain
+}
+
+#kkTournamentUI .kkFixtureTeam strong{
+    font-size:13px;
+    line-height:1.2;
+    overflow-wrap:anywhere
+}
+
+#kkTournamentUI .kkFixtureTeam b{
+    font:800 16px Orbitron,sans-serif
+}
+
+#kkTournamentUI .kkFixtureTeam small{
+    color:#9eb0c2;
+    font-size:10px
+}
+
+#kkTournamentUI .kkFixtureVS{
+    font:800 14px Orbitron,sans-serif;
+    color:#7b8da1
+}
+
+#kkTournamentUI .kkFixtureAction{
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:7px;
+    padding:12px;
+    border-left:1px solid #27384b;
+    text-align:center
+}
+
+#kkTournamentUI .kkFixtureAction .kkStatus{
+    font-size:10px;
+    letter-spacing:.08em;
+    font-weight:800;
+    color:#95a7b9
+}
+
+#kkTournamentUI .kkFixtureAction .kkStatus.done{color:#8fe8b1}
+#kkTournamentUI .kkFixtureAction .kkStatus.next{color:#f6ba4b}
+
+#kkTournamentUI .kkFixtureAction .kkBtn{
+    padding:10px 12px;
+    font-size:11px;
+    width:100%
+}
+
+#kkTournamentUI .kkFixtureAction .kkWinner{
+    color:#c4d4df;
+    font-size:11px;
+    line-height:1.35;
+    overflow-wrap:anywhere
+}
+
+#kkTournamentUI .kkFixtureAction .kkSuperOver{
+    font-size:10px;
+    color:#d6b875
+}
+
+#kkTournamentUI .kkUpcomingEmpty{
+    padding:25px;
+    border:1px dashed #34465a;
+    border-radius:10px;
+    color:#99aabb;
+    text-align:center
+}
+
+/* LIVE MATCH — STADIUM AND COLOUR THEME */
+
+body.kk-tournament-mode #matchArea,
+body.kk-tournament-mode #matchSetup{
+    max-width:1240px;
+    margin:0 auto 20px;
+    padding:0;
+    overflow:hidden;
+    border-radius:18px;
+    border:1px solid color-mix(in srgb,var(--accent) 45%,#293540);
+    background:linear-gradient(145deg,color-mix(in srgb,var(--glow) 58%,#111724),color-mix(in srgb,var(--glow-secondary) 55%,#080d16))
+}
+
+body.kk-tournament-mode #matchArea>h2,
+body.kk-tournament-mode #matchSetup>h2,
+body.kk-tournament-mode #matchSetup>.kkOldToss{
+    display:none!important
+}
+
+.kkStadiumHero{
+    position:relative;
+    min-height:340px;
+    height:clamp(270px,40vh,440px);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:clamp(18px,4vw,38px);
+    background:var(--stadium-image) center 50%/cover no-repeat
+}
+
+.kkStadiumHero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg,#070b12dc 0%,#070b1240 28%,transparent 67%),linear-gradient(180deg,#080c1555,transparent 45%)
+}
+
+.kkStadiumHero::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    height:5px;
+    background:var(--accent)
+}
+
+.kkStadiumHero>*{
+    position:relative;
+    z-index:1
+}
+
+.kkStadiumHero .kkMatchEyebrow{
+    color:#fff;
+    align-self:flex-start;
+    background:#101624ab;
+    border:1px solid #ffffff45;
+    padding:7px 9px;
+    border-radius:5px;
+    letter-spacing:.12em;
+    margin-bottom:auto
+}
+
+.kkStadiumHero .kkStadiumTitle{
+    color:white;
+    font:800 clamp(26px,5vw,52px)/1.1 Orbitron,"Segoe UI",sans-serif;
+    margin:0 0 10px;
+    text-shadow:0 2px 20px #000;
+    overflow-wrap:anywhere
+}
+
+.kkStadiumHero .kkStadiumMatch{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:white;
+    font-weight:800;
+    font-size:clamp(12px,2vw,18px);
+    text-shadow:0 1px 8px #000
+}
+
+.kkStadiumHero .kkStadiumMatch img{
+    width:37px;
+    height:37px;
+    object-fit:contain
+}
+
+.kkStadiumHero .kkStadiumMatch .kkVersus{
+    font-size:11px;
+    color:#d2d6dc;
+    letter-spacing:.06em
+}
+
+body.kk-tournament-mode #matchArea #scoreboard{
+    padding:24px;
+    margin:0 auto;
+    max-width:100%;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    font-family:Orbitron,"Segoe UI",sans-serif;
+    font-size:clamp(12px,1.5vw,17px);
+    line-height:1.65;
+    color:#fff
+}
+
+body.kk-tournament-mode #matchArea #scoreboard h2{
+    font-size:clamp(17px,2vw,22px);
+    color:white;
+    margin:0 0 12px
+}
+
+body.kk-tournament-mode #matchArea .stumpsMatchControls{
+    padding:16px 24px;
+    margin:0;
+    border-top:1px solid #ffffff22;
+    flex-wrap:wrap;
+    background:#0b111b7d
+}
+
+body.kk-tournament-mode #matchArea .stumpsMatchControls button,
+body.kk-tournament-mode #matchSetup button,
+body.kk-tournament-mode #scoreboard button{
+    color:#fff;
+    background:#101b29;
+    border-color:var(--accent);
+    box-shadow:none
+}
+
+body.kk-tournament-mode #matchArea #stumpsLogoMatchup{
+    display:none
+}
+
+body.kk-tournament-mode #matchSetup #batBowlChoice{
+    padding:25px 28px;
+    text-align:center;
+    color:#fff
+}
+
+body.kk-tournament-mode #matchSetup #batBowlChoice p{
+    color:white
+}
+
+body.kk-tournament-mode #matchArea #stumpsStatsPanel{
+    margin:16px 24px
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:760px){
+
+    #kkTournamentUI .kkHomeCards,
+    #kkTournamentUI .kkTeamNameGrid,
+    #kkTournamentUI .kkSquadGrid{
+        grid-template-columns:1fr
+    }
+
+    #kkTournamentUI .kkModeCard{
+        min-height:120px
+    }
+
+    #kkTournamentUI .kkFixtureCard{
+        grid-template-columns:1fr 1.8fr;
+        gap:0
+    }
+
+    #kkTournamentUI .kkFixtureAction{
+        grid-column:1/-1;
+        border-left:0;
+        border-top:1px solid #27384b;
+        flex-direction:row;
+        justify-content:space-between
+    }
+
+    #kkTournamentUI .kkFixtureAction .kkBtn{
+        width:auto
+    }
+
+    #kkTournamentUI .kkProgressGrid{
+        gap:6px
+    }
+
+    #kkTournamentUI .kkMetric{
+        padding:12px 9px
+    }
+
+    #kkTournamentUI .kkMetric strong{
+        font-size:19px
+    }
+
+    #kkTournamentUI .kkMetric span{
+        font-size:9px
+    }
+
+    #kkTournamentUI .kkSectionHead{
+        flex-wrap:wrap
+    }
+
+    .kkStadiumHero{
+        min-height:260px;
+        height:38vh
+    }
+
+    .kkStadiumHero .kkStadiumMatch{
+        flex-wrap:wrap
+    }
+}
+
+@media(max-width:430px){
+
+    #kkTournamentUI .kkVenueGrid{
+        grid-template-columns:repeat(2,1fr)
+    }
+
+    #kkTournamentUI .kkFormatBtn{
+        padding:13px
+    }
+
+    #kkTournamentUI .kkCountBtn b{
+        font-size:20px
+    }
+
+    #kkTournamentUI .kkFixtureMatchup{
+        grid-template-columns:1fr 25px 1fr;
+        gap:3px
+    }
+
+    #kkTournamentUI .kkFixtureTeam img{
+        width:40px;
+        height:40px
+    }
+
+    #kkTournamentUI .kkFixtureTeam strong{
+        font-size:11px
+    }
+
+    #kkTournamentUI .kkSquadCard{
+        padding:12px;
+        gap:9px;
+        flex-wrap:wrap
+    }
+
+    #kkTournamentUI .kkHudTag{
+        display:none
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    #kkTournamentUI *{
+        transition:none!important
+    }
+}
+
+body:not(.kk-tournament-mode) .kkStadiumHero{
+    display:none!important
+}
