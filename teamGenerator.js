@@ -2722,11 +2722,7 @@ function updateScoreboard(message){
                 <br>
 
                 ${
-                    currentFirstInningsTeam === tournamentFixtures[currentTournamentFixtureIndex].teamA
-                    ?
-                    tournamentFixtures[currentTournamentFixtureIndex].teamB.name
-                    :
-                    tournamentFixtures[currentTournamentFixtureIndex].teamA.name
+                 (currentSecondInningsTeam?.name || "Chasing Team")
                 }
 
                 need ${runsNeeded}
