@@ -1,4 +1,3 @@
-
 /* STUMPS TOURNAMENT SAVE SYSTEM — v1.0
    Local browser storage; save between matches, not during an innings.
    Keep this file loaded AFTER teamGenerator.js.
@@ -39,7 +38,10 @@
       code: activeCode,
       updatedAt: new Date().toISOString(),
       state: {
-        teams: tournamentTeams,
+        teams: tournamentTeams.map(t => {
+          const custom = window.stumpsTeamCustomLogo?.(t.name);
+          return custom && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(custom) ? {...t, logo:custom} : t;
+        }),
         fixtures,
         tournamentFormat,
         playoffFormat,
@@ -52,7 +54,8 @@
         champion: id(tournamentChampion),
         runnerUp: id(tournamentRunnerUp),
         thirdPlace: id(tournamentThirdPlace),
-        venue: $('venueSelect')?.value || 'melbourne'
+        venue: $('venueSelect')?.value || 'melbourne',
+        venuePool: window.kkTournamentVenuePool?.() || []
       }
     };
   }
@@ -62,7 +65,7 @@
     const s = data.state;
     if (!Array.isArray(s.teams) || s.teams.length < 3 || s.teams.length > 8) throw Error('Invalid tournament teams.');
     if (!Array.isArray(s.fixtures) || s.fixtures.length > 150) throw Error('Invalid fixtures.');
-    if (!s.teams.every(t => t && typeof t.name === 'string' && Array.isArray(t.players))) {
+    if (!s.teams.every(t => t && typeof t.name === 'string' && t.name.trim() && !/[<>"\x00-\x1f]/.test(t.name) && Array.isArray(t.players) && t.players.length <= 11 && t.players.every(p => p && typeof p.name === 'string' && !/[<>"\x00-\x1f]/.test(p.name) && typeof p.role === 'string' && !/[<>"\x00-\x1f]/.test(p.role)) && (t.logo == null || (typeof t.logo === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(t.logo))) && ['played','wins','losses','points','nrr','runsFor','runsAgainst','ballsFaced','ballsBowled'].every(k => Number.isFinite(t[k])))) {
       throw Error('Invalid team records.');
     }
     const validId = n => n === null || (Number.isInteger(n) && n >= 0 && n < s.teams.length);
@@ -76,7 +79,11 @@
   }
 
   function save(silent = false) {
-    if (busy) return;
+    if (busy) return null;
+    if (typeof pendingKnockoutSuperOver !== 'undefined' && pendingKnockoutSuperOver || !matchOver && $('matchArea')?.style.display === 'block') {
+      if (!silent) notify('Finish the current match before saving.', false);
+      return null;
+    }
     try {
       if (!activeCode) activeCode = code();
       const data = capture();
@@ -85,15 +92,17 @@
       localStorage.setItem(ACTIVE, activeCode);
       render();
       if (!silent) notify('Tournament saved successfully.', true);
+      return data;
     } catch (e) {
       notify(e.message || 'Unable to save tournament.', false);
+      return null;
     }
   }
 
   function restore(data) {
     validate(data);
-    if (!matchOver && $('matchArea')?.style.display === 'block') {
-      if (!confirm('A match appears to be in progress. Loading will abandon that innings. Continue?')) return;
+    if ((!matchOver || (typeof pendingKnockoutSuperOver !== 'undefined' && pendingKnockoutSuperOver)) && $('matchArea')?.style.display === 'block') {
+      if (!confirm('A match appears to be in progress. Loading will abandon that innings. Continue?')) return false;
     }
     busy = true;
     try {
@@ -103,9 +112,13 @@
       }
       matchSession++;
       const s = data.state;
+      window.kkSetTournamentVenuePool?.(s.venuePool || []);
+      if (typeof pendingKnockoutSuperOver !== 'undefined') pendingKnockoutSuperOver = null;
       const teams = JSON.parse(JSON.stringify(s.teams));
       const ref = n => n === null ? null : teams[n];
       tournamentTeams = teams;
+      tournamentSelectingTeam = null;
+      tournamentSelectedPlayers = [];
       tournamentFixtures = s.fixtures.map(f => ({
         ...f,
         teamA: ref(f.teamA),
@@ -145,9 +158,15 @@
       displayPointsTable();
       displayFixtures();
       activeCode = data.code;
-      localStorage.setItem(ACTIVE, activeCode);
-      render();
+      try {
+        localStorage.setItem(ACTIVE, activeCode);
+        render();
+      } catch (e) {
+        console.warn('[Stumps Save] Cache unavailable.', e);
+      }
       notify('Tournament restored. Continue from the next unplayed fixture.', true);
+      document.dispatchEvent(new CustomEvent('kk:tournament-restored'));
+      return true;
     } finally {
       busy = false;
     }
@@ -168,11 +187,23 @@
 
   function exportBackup() {
     try {
-      if (!activeCode) throw Error('Save a tournament first.');
-      save(true);
-      const raw = localStorage.getItem(PREFIX + activeCode);
-      if (!raw) throw Error('No saved tournament found.');
-      const blob = new Blob([raw], { type: 'application/json' });
+      if (typeof pendingKnockoutSuperOver !== 'undefined' && pendingKnockoutSuperOver || !matchOver && $('matchArea')?.style.display === 'block') {
+        throw Error('Finish the current match before downloading a backup.');
+      }
+      if (!activeCode) activeCode = code();
+
+      // Capture fresh state directly.
+      const data = capture();
+      data.code = activeCode;
+      try {
+        localStorage.setItem(PREFIX + activeCode, JSON.stringify(data));
+        localStorage.setItem(ACTIVE, activeCode);
+        render();
+      } catch (e) {
+        console.warn('[Stumps Save] Local cache unavailable; downloading actual progress.', e);
+      }
+
+      const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -182,15 +213,17 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       notify('Backup downloaded. Keep it somewhere safe.', true);
+      return true;
     } catch (e) {
       notify(e.message, false);
+      return false;
     }
   }
 
   async function importBackup(file) {
     if (!file) return;
     try {
-      if (file.size > 2000000) throw Error('Backup file is too large.');
+      if (file.size > 5000000) throw Error('Backup file is too large.');
       const data = JSON.parse(await file.text());
       validate(data);
       if (!/^STP-\d{4}-[A-F0-9]{16}$/.test(data.code || '')) {
@@ -198,9 +231,12 @@
       }
       const existing = localStorage.getItem(PREFIX + data.code);
       if (existing && !confirm('This code already exists here. Replace the existing save?')) return;
-      localStorage.setItem(PREFIX + data.code, JSON.stringify(data));
-      restore(data);
-      notify('Backup imported successfully.', true);
+      try {
+        localStorage.setItem(PREFIX + data.code, JSON.stringify(data));
+      } catch (e) {
+        console.warn('[Stumps Save] Cache unavailable.', e);
+      }
+      if (restore(data)) notify('Backup imported successfully.', true);
     } catch (e) {
       notify(e.message || 'Unable to import backup.', false);
     }
@@ -282,31 +318,44 @@
     render();
   }
 
+  window.stumpsTournamentSaves = Object.freeze({
+    save,
+    download: exportBackup,
+    importBackup
+  });
+
   // Add save hooks without replacing the cricket engine.
   function hook(name, callback) {
     const original = window[name];
     if (typeof original !== 'function') return;
     window[name] = function (...args) {
       const result = original.apply(this, args);
-      try { callback(...args); } catch (e) { console.warn('[Stumps Save]', e); }
+      try {
+        callback(...args);
+      } catch (e) {
+        console.warn('[Stumps Save]', e);
+      }
       return result;
     };
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     install();
+
     hook('createTournament', () => {
       activeCode = null;
       if (tournamentTeams.length) save(true);
     });
+
     hook('selectTournamentFormat', () => save(true));
     hook('selectPlayoffFormat', () => save(true));
     hook('confirmPlayoffFormat', () => save(true));
     hook('generateFixtures', () => save(true));
     hook('generateKnockoutStage', () => save(true));
-    hook('confirmTournamentPlayers', () => save(true));
+    hook('confirmTournamentXI', () => save(true));
     hook('finishMatch', () => save(true));
     hook('returnToTournament', () => save(true));
+
     hook('displayFixtures', () => {
       if (activeCode && !busy && matchOver) save(true);
     });
