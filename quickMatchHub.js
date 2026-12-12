@@ -1100,17 +1100,12 @@
 
         stadiumHero($('matchSetup'),'03 / MATCH TOSS');
 
-        $('batBowlChoice').innerHTML=
-
-          '<p>Who won the toss?</p>'+
-
-          '<button onclick="tossWinner(\\'A\\')">'+
-          esc(names[0])+'</button>'+
-
-          '<button onclick="tossWinner(\\'B\\')">'+
-          esc(names[1])+'</button>'+
-
-          '<button onclick="randomToss()">🎲 Random Toss</button>';
+       $('batBowlChoice').innerHTML = `
+  <p>Who won the toss?</p>
+  <button onclick="tossWinner('A')">${esc(names[0])}</button>
+  <button onclick="tossWinner('B')">${esc(names[1])}</button>
+  <button onclick="randomToss()">🎲 Random Toss</button>
+`;
 
         top();
 
