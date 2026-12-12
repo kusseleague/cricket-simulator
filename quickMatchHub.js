@@ -747,9 +747,9 @@
         $('stumpsSearch'+side),
         $('stumpsSearchCount'+side),
         $('playerSelect'+side),
-        selection.querySelector(
-          'button[onclick="addPlayerToTeam(\\''+side+'\\')"]'
-        ),
+     selection.querySelector(
+  `button[onclick="addPlayerToTeam('${side}')"]`
+),
         $('team'+side+'List')
       ].filter(Boolean);
 
