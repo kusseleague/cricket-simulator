@@ -28,14 +28,14 @@
 
      if (window.kkVipLeague?.isActive()) {
 
-    const officialLogos = {
-        "Sumit": "milano-gladiators.webp",
-        "Sahib": "vale-titans.webp",
-        "Faizan": "pathans.webp",
-        "Baljot": "punjab-blazers.webp",
-        "Arit": "black-kites.webp",
-        "Aaron": "doaba-royal-eagles.webp"
-    };
+   const officialLogos = {
+    "sumit": "milanogladiatorsFirefly.png",
+    "sahib": "valetitansFirefly.png",
+    "faizan": "pathansFirefly.png",
+    "baljot": "punjabblazersFirefly.png",
+    "arit": "blackkitesFirefly.png",
+    "aaron": "doabaroyaleaglesFirefly.png"
+};
 
     const officialLogo = officialLogos[logoKey(name)];
 
