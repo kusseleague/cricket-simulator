@@ -426,7 +426,9 @@ function selectPlayoffVenue(key, venue) {
     renderFixtures();
 }
 
-  function assignVenues(){
+function assignVenues(){
+
+    applyPlayoffVenuePlan();
 
     if (!pool.length) return;
 
