@@ -56,7 +56,8 @@
         runnerUp: id(tournamentRunnerUp),
         thirdPlace: id(tournamentThirdPlace),
         venue: $('venueSelect')?.value || 'melbourne',
-        venuePool: window.kkTournamentVenuePool?.() || []
+       venuePool: window.kkTournamentVenuePool?.() || [],
+playoffVenues: window.kkGetPlayoffVenuePlan?.() || {}
       }
     };
   }
