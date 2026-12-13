@@ -321,8 +321,10 @@
   window.stumpsTournamentSaves = Object.freeze({
     save,
     download: exportBackup,
-    importBackup
-  });
+    importBackup,
+    load,
+    currentCode: () => activeCode
+});
 
   // Add save hooks without replacing the cricket engine.
   function hook(name, callback) {
