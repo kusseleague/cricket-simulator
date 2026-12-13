@@ -755,7 +755,7 @@ function renderFixtures(){
 
       ['Teams ready',ready+'/'+ts.length,ts.length?ready/ts.length:0],
 
-      ['Matches complete',complete+'/'+fs.length,fs.length?complete/fs.length:0],
+   ['Matches complete',complete+'/'+total,total?complete/total:0],
 
       ['Venue pool',pool.length||'Legacy',pool.length?1:0]
 
