@@ -1663,9 +1663,25 @@ vipUnlocked=false;
 
     });
 
-    hook('playTournamentMatch',(original,a)=>{
+   hook('generateKnockoutStage',(original,a)=>{
 
-      const f=fixtures()[a[0]];
+    if(!groupComplete()) return;
+
+    return original(...a);
+});
+
+hook('playTournamentMatch',(original,a)=>{
+
+    const f=fixtures()[a[0]];
+
+    if(f && f.stage !== 'group' && !groupComplete()){
+
+        alert(
+            'Complete all group-stage fixtures before starting a playoff match.'
+        );
+
+        return;
+    }
 
       if(mode()&&(!f||f.played||f.teamA.players.length!==11||f.teamB.players.length!==11)){
 
