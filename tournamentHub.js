@@ -483,95 +483,190 @@ function assignVenues(){
 
   }
 
-  function renderFixtures(){
+function renderFixtures(){
 
-    const area=$('fixtureArea');
+    const area = $('fixtureArea');
 
-    if(!area || !mode()) return;
+    if (!area || !mode()) return;
 
-    const fs=fixtures();
-    const next=fs.findIndex(f=>!f.played);
+    const fs = fixtures();
 
-    area.dataset.kkCards='true';
+    applyPlayoffVenuePlan();
 
-    let html='<div class="kkSectionHead"><div><h2>Match calendar</h2><p>'+fs.length+' fixtures · select a match to enter its stadium.</p></div><button class="kkBtn ghost" data-kk-tab="editor">Edit schedule</button></div>';
+    const planned = missingPlayoffKeys();
 
-    html+='<div class="kkFixtureFilter">'+
-      ['all','upcoming','played'].map(k=>
-        '<button type="button" data-kk-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+
-        ({all:'All fixtures',upcoming:'Upcoming',played:'Results'})[k]+
-        '</button>'
-      ).join('')+'</div>';
+    const next = fs.findIndex(f => !f.played);
 
-    let count=0;
+    area.dataset.kkCards = 'true';
 
-    fs.forEach((f,i)=>{
+    let html = `
+        <div class="kkSectionHead">
+            <div>
+                <h2>Match calendar</h2>
+                <p>${fs.length + planned.length} fixtures · select a match to enter its stadium.</p>
+            </div>
+            <button class="kkBtn ghost" data-kk-tab="editor">
+                Edit schedule
+            </button>
+        </div>
+    `;
 
-      if(filter==='upcoming'&&f.played || filter==='played'&&!f.played)return;
-
-      count++;
-
-      const v=f.scheduleVenue || '';
-
-      const date=[f.scheduleDate,f.scheduleTime]
-        .filter(Boolean)
-        .map(esc)
-        .join(' · ');
-
-      const ready=
-        f.teamA?.players?.length===11 &&
-        f.teamB?.players?.length===11;
-
-      const result=f.winner
-        ? esc(f.winner.name)+' won'+(f.decidedBySuperOver?' · Super Over':'')
-        : 'Match tied';
-
-      const rounds=
-        f.decidedBySuperOver && Array.isArray(f.superOverResults)
-        ? f.superOverResults.map(r=>
-            '<div class="kkSuperOver">SO '+esc(r.round)+' · '+esc(r.scoreA)+'–'+esc(r.scoreB)+(r.tied?' (tied)':'')+'</div>'
-          ).join('')
-        : '';
-
-      html+='<div class="kkFixtureCard '+(i===next?'kkNextFixture':'')+'">'+
-        '<div class="kkFixtureVenue">'+
-        (image(v)?'<img src="'+esc(image(v))+'" loading="lazy" alt="">':'')+
-        '<span>'+esc(heading(f,i))+'</span>'+
-        '<strong>'+esc(venueLabel(v))+
-        (date?'<small>'+date+'</small>':'')+
-        '</strong></div>'+
-
-        '<div class="kkFixtureMatchup">'+
-        fixtureTeam(f.teamA,f,'A')+
-        '<div class="kkFixtureVS">VS</div>'+
-        fixtureTeam(f.teamB,f,'B')+
-        '</div>'+
-
-        '<div class="kkFixtureAction">'+
-        (f.played
-          ? '<span class="kkStatus done">COMPLETED</span><div class="kkWinner">'+result+'</div>'+rounds
-          : '<span class="kkStatus '+(i===next?'next':'')+'">'+
-            (ready?(i===next?'UP NEXT':'SCHEDULED'):'XIs REQUIRED')+
-            '</span>'+
-            '<button class="kkBtn '+(ready?'':'ghost')+'" type="button" '+
-            (ready?'data-kk-play="'+i+'"':'data-kk-tab="squads"')+'>'+
-            (ready?'PLAY MATCH →':'SELECT XIs →')+
+    html += '<div class="kkFixtureFilter">' +
+        ['all', 'upcoming', 'played'].map(k =>
+            '<button type="button" data-kk-filter="' + k +
+            '" aria-pressed="' + (filter === k) + '">' +
+            ({all:'All fixtures', upcoming:'Upcoming', played:'Results'})[k] +
             '</button>'
-        )+
-        '</div></div>';
+        ).join('') + '</div>';
 
+    let count = 0;
+
+    fs.forEach((f, i) => {
+
+        if (
+            filter === 'upcoming' && f.played ||
+            filter === 'played' && !f.played
+        ) return;
+
+        count++;
+
+        const v = f.scheduleVenue || '';
+
+        const key = playoffKey(f);
+
+        const playoffLocked = !!key && !groupComplete();
+
+        const canChoose =
+            !!key &&
+            !f.played &&
+            !fixtureInProgress(f);
+
+        const date = [f.scheduleDate, f.scheduleTime]
+            .filter(Boolean)
+            .map(esc)
+            .join(' · ');
+
+        const ready =
+            f.teamA?.players?.length === 11 &&
+            f.teamB?.players?.length === 11;
+
+        const result = f.winner
+            ? esc(f.winner.name) + ' won' +
+              (f.decidedBySuperOver ? ' · Super Over' : '')
+            : 'Match tied';
+
+        const rounds =
+            f.decidedBySuperOver && Array.isArray(f.superOverResults)
+                ? f.superOverResults.map(r =>
+                    '<div class="kkSuperOver">SO ' +
+                    esc(r.round) + ' · ' +
+                    esc(r.scoreA) + '–' +
+                    esc(r.scoreB) +
+                    (r.tied ? ' (tied)' : '') +
+                    '</div>'
+                ).join('')
+                : '';
+
+        html += `
+            <div class="kkFixtureCard ${i === next ? 'kkNextFixture' : ''}">
+
+                <div class="kkFixtureVenue">
+
+                    ${image(v) ? `
+                        <img src="${esc(image(v))}"
+                             loading="lazy" alt="">
+                    ` : ''}
+
+                    <span>${esc(heading(f, i))}</span>
+
+                    <strong>
+                        ${esc(venueLabel(v))}
+                        ${date ? '<small>' + date + '</small>' : ''}
+                    </strong>
+
+                    ${canChoose ? venuePicker(key, v) : ''}
+
+                </div>
+
+                <div class="kkFixtureMatchup">
+
+                    ${fixtureTeam(f.teamA, f, 'A')}
+
+                    <div class="kkFixtureVS">VS</div>
+
+                    ${fixtureTeam(f.teamB, f, 'B')}
+
+                </div>
+
+                <div class="kkFixtureAction">
+
+                    ${f.played ? `
+
+                        <span class="kkStatus done">COMPLETED</span>
+                        <div class="kkWinner">${result}</div>
+                        ${rounds}
+
+                    ` : playoffLocked ? `
+
+                        <span class="kkStatus">
+                            GROUP STAGE IN PROGRESS
+                        </span>
+
+                        <button type="button"
+                                class="kkBtn ghost"
+                                disabled>
+                            LOCKED
+                        </button>
+
+                    ` : `
+
+                        <span class="kkStatus ${i === next ? 'next' : ''}">
+                            ${ready
+                                ? (i === next ? 'UP NEXT' : 'SCHEDULED')
+                                : 'XIs REQUIRED'}
+                        </span>
+
+                        <button class="kkBtn ${ready ? '' : 'ghost'}"
+                                type="button"
+                                ${ready
+                                    ? 'data-kk-play="' + i + '"'
+                                    : 'data-kk-tab="squads"'}>
+
+                            ${ready ? 'PLAY MATCH →' : 'SELECT XIs →'}
+
+                        </button>
+
+                    `}
+
+                </div>
+
+            </div>
+        `;
     });
 
-    if(!count){
+    if (filter !== 'played') {
 
-      html+='<div class="kkUpcomingEmpty">No '+(filter==='all'?'scheduled':filter)+' fixtures.</div>';
+        for (const key of planned) {
 
+            html += playoffPlaceholder(key);
+
+            count++;
+        }
     }
 
-    area.innerHTML=html;
+    if (!count) {
+
+        html += `
+            <div class="kkUpcomingEmpty">
+                No ${filter === 'all' ? 'scheduled' : filter} fixtures.
+            </div>
+        `;
+    }
+
+    area.innerHTML = html;
 
     refreshMetrics();
-  }
+}
 
   window.kkRefreshFixtures=()=>{
 
