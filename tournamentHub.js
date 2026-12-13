@@ -1540,6 +1540,16 @@ function switchTab(value){
 
     ui.addEventListener('change',e=>{
 
+       if(e.target.dataset.kkPlayoffVenue){
+
+    selectPlayoffVenue(
+        e.target.dataset.kkPlayoffVenue,
+        e.target.value
+    );
+
+    return;
+}
+
       if(e.target.name==='kkVenue'){
 
         if(e.target.checked){
