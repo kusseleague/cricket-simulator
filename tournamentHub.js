@@ -732,27 +732,33 @@ function switchTab(value){
   // RESTORE EXISTING TOURNAMENT
   // =====================================
 
-  function showRestored(){
+ function showRestored(){
+
+    if(window.kkVipLeague?.isVipLoaded() &&
+       !window.kkVipLeague.isActive()){
+
+        $('stumpsSaveStatus').textContent =
+            'Open VIP to continue the official Season 9 league.';
+
+        return;
+    }
 
     document.body.classList.add('kk-tournament-mode');
 
-    $('tournamentSetup').style.display='block';
+    $('tournamentSetup').style.display = 'block';
 
     if (!$('kkMainMenu').hidden) kkHideMainMenu();
 
-    filter='all';
+    filter = 'all';
 
-    tab='fixtures';
+    tab = window.kkVipLeague?.isActive()
+        ? 'teams' : 'fixtures';
 
     showScreen('dashboard');
-
     renderSquads();
-
     refreshTableLogos();
-
     renderFixtures();
-
-  }
+}
 
   // =====================================
   // LIVE STADIUM PRESENTATION
