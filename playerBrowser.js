@@ -146,6 +146,10 @@
                 return (b.runs ?? -1) - (a.runs ?? -1);
             }
 
+            if (sort === "wickets") {
+    return (b.wickets ?? -1) - (a.wickets ?? -1);
+}
+            
             if (sort === "bat") {
                 return b.p.bat - a.p.bat;
             }
