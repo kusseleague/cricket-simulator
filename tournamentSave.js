@@ -276,6 +276,7 @@
       if (!key?.startsWith(PREFIX)) continue;
       try {
         const data = JSON.parse(localStorage.getItem(key));
+         if(window.kkVipLeague?.isVipCode(data.code)) continue;
         items.push({
           code: data.code,
           date: data.updatedAt || '',
