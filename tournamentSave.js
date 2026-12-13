@@ -87,6 +87,12 @@
   }
 
   function save(silent = false) {
+     if(window.kkVipLeague?.isVipCode(activeCode) &&
+   !window.kkVipLeague.isActive()){
+
+    return null;
+
+}
     if (busy) return null;
     if (typeof pendingKnockoutSuperOver !== 'undefined' && pendingKnockoutSuperOver || !matchOver && $('matchArea')?.style.display === 'block') {
       if (!silent) notify('Finish the current match before saving.', false);
