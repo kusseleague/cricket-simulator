@@ -1239,9 +1239,11 @@ function switchTab(value){
 
       }
 
-      document.body.classList.remove('kk-tournament-mode');
+    window.kkVipLeague?.leave();
 
-      vipUnlocked=false;
+document.body.classList.remove('kk-tournament-mode');
+
+vipUnlocked=false;
 
       return original(...a);
 
