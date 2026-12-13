@@ -748,6 +748,7 @@ function renderFixtures(){
     const fs=fixtures();
     const ts=teams();
     const complete=fs.filter(f=>f.played).length;
+   const total=fs.length+missingPlayoffKeys().length;
     const ready=ts.filter(t=>t.players.length===11).length;
 
     $('kkDashMetrics').innerHTML=[
