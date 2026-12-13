@@ -269,6 +269,7 @@
 
                         <option value="name">Name A–Z</option>
                         <option value="runs">Most recorded runs</option>
+                        <option value="wickets">Most recorded wickets</option>
                         <option value="bat">Highest batting rating</option>
                         <option value="bowl">Highest bowling rating</option>
 
