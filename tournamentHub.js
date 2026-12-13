@@ -445,26 +445,33 @@ function switchTab(value){
 
   }
 
-  function showScreen(value){
+ function showScreen(value){
 
-    screen=value;
+    if(value === 'vip-open' && window.kkVipLeague?.enter()){
+        value = 'dashboard';
+        tab = 'teams';
+    }
 
-    document.querySelectorAll('#kkTournamentUI [data-kk-screen]').forEach(s=>{
+    if(value === 'home'){
+        window.kkVipLeague?.leave();
+    }
 
-      s.hidden=s.dataset.kkScreen!==value;
+    screen = value;
 
+    document.querySelectorAll(
+        '#kkTournamentUI [data-kk-screen]'
+    ).forEach(s => {
+        s.hidden = s.dataset.kkScreen !== value;
     });
 
-    if(value==='dashboard'){
-
-      refreshMetrics();
-
-      switchTab(tab);
-
+    if(value === 'dashboard'){
+        refreshMetrics();
+        window.kkVipLeague?.refresh();
+        switchTab(tab);
     }
 
     scrollTop();
-  }
+}
 
   function showStep(number){
 
