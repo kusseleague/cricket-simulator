@@ -63,6 +63,7 @@
   let filter = 'all';
 
   let pool = [];
+let playoffVenuePlan = {};
   let draftPool = new Set();
   let groupFormat = 'oneOff';
   let playoff = 'top4';
