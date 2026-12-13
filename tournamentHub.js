@@ -1038,6 +1038,7 @@ function switchTab(value){
 
       // Reset metadata for this new tournament.
 
+       playoffVenuePlan={};
       tournamentFixtures=[];
       currentTournamentFixtureIndex=null;
       tournamentFormat='';
