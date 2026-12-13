@@ -129,6 +129,7 @@ playoffVenues: window.kkGetPlayoffVenuePlan?.() || {}
       matchSession++;
       const s = data.state;
       window.kkSetTournamentVenuePool?.(s.venuePool || []);
+      window.kkSetPlayoffVenuePlan?.(s.playoffVenues || {});
       if (typeof pendingKnockoutSuperOver !== 'undefined') pendingKnockoutSuperOver = null;
       const teams = JSON.parse(JSON.stringify(s.teams));
       const ref = n => n === null ? null : teams[n];
