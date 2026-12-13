@@ -61,6 +61,14 @@
   }
 
   function validate(data) {
+     if(window.kkVipLeague?.isVipCode(data?.code) &&
+   !window.kkVipLeague.isActive()){
+
+    throw Error(
+        'Open VIP to load the official Season 9 league.'
+    );
+
+}
     if (!data || data.version !== VERSION || !data.state) throw Error('Unsupported backup version.');
     const s = data.state;
     if (!Array.isArray(s.teams) || s.teams.length < 3 || s.teams.length > 8) throw Error('Invalid tournament teams.');
