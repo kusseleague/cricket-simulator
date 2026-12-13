@@ -416,7 +416,12 @@
   // SCREEN NAVIGATION
   // =====================================
 
-  function switchTab(value){
+function switchTab(value){
+
+    if(window.kkVipLeague &&
+       !window.kkVipLeague.allowTab(value)){
+        value = 'teams';
+    }
 
     tab=value;
 
