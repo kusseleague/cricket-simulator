@@ -1,0 +1,361 @@
+/* KWICK KRICK — PLAYER DATABASE GRAPHICS */
+
+#kkPlayerBrowser:not([open]) {
+    display: none !important;
+}
+
+#kkPlayerBrowser {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    overflow: auto;
+    color: #f0f3f7;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #5b101c55,
+            transparent 50%
+        ),
+        linear-gradient(140deg, #111820, #080c11);
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+#kkPlayerBrowser * {
+    box-sizing: border-box;
+}
+
+#kkPlayerBrowser::backdrop {
+    background: #080b10;
+}
+
+#kkPlayerBrowser .kkPBContainer {
+    max-width: 1700px;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 30px clamp(15px, 4vw, 60px);
+}
+
+/* HEADER */
+
+#kkPlayerBrowser .kkPBHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 32px;
+    border: 1px solid #71313b;
+    border-bottom: 3px solid #e34046;
+    border-radius: 12px;
+    background: linear-gradient(
+        110deg,
+        #511019,
+        #181c25 65%
+    );
+    margin-bottom: 25px;
+}
+
+#kkPlayerBrowser #kkPBTitle {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(25px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: left;
+    margin: 0;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: none;
+}
+
+#kkPlayerBrowser .kkPBHeader p {
+    color: #c3c9d2;
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+#kkPlayerBrowser button {
+    margin: 0;
+    padding: 12px 18px;
+    border: 1px solid #4b5361;
+    border-radius: 7px;
+    background: #1a222d;
+    color: #f4f5f8;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#kkPlayerBrowser button:hover {
+    background: #34303a;
+    border-color: #e34046;
+    transform: none;
+    filter: none;
+}
+
+#kkPlayerBrowser button:focus-visible,
+#kkPlayerBrowser input:focus-visible,
+#kkPlayerBrowser select:focus-visible {
+    outline: 2px solid #f3c76c;
+    outline-offset: 3px;
+}
+
+/* SEARCH AND FILTERS */
+
+#kkPlayerBrowser .kkPBToolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+#kkPlayerBrowser input,
+#kkPlayerBrowser select {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 17px;
+    border-radius: 8px;
+    border: 1px solid #3a4655;
+    background: #111923;
+    color: #f5f6fa;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+#kkPlayerBrowser input:focus,
+#kkPlayerBrowser select:focus {
+    border-color: #e34046;
+}
+
+/* SEASON STATISTICS SWITCH */
+
+#kkPlayerBrowser .kkPBTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #333e4e;
+}
+
+#kkPlayerBrowser .kkPBTabs button {
+    padding: 13px 20px;
+    background: #141c26;
+    color: #aeb9c7;
+}
+
+#kkPlayerBrowser .kkPBTabs button[aria-pressed="true"] {
+    color: #ffffff;
+    border-color: #e34046;
+    background: linear-gradient(
+        110deg,
+        #91212e,
+        #56141c
+    );
+}
+
+#kkPlayerBrowser .kkPBMeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+    color: #aeb9c7;
+    font-size: 12px;
+}
+
+#kkPlayerBrowser #kkPBCount {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#kkPlayerBrowser #kkPBStatus {
+    color: #f1c579;
+}
+
+/* STATISTICS TABLE */
+
+#kkPlayerBrowser .kkPBTableWrap {
+    overflow: auto;
+    max-height: max(250px, calc(100dvh - 370px));
+    border: 1px solid #354151;
+    border-radius: 12px;
+    background: #101720;
+    scrollbar-color: #6a3540 #111923;
+}
+
+#kkPlayerBrowser table {
+    width: 100%;
+    min-width: 1150px;
+    max-width: none;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    color: #f0f3f7;
+    font-size: 13px;
+}
+
+#kkPlayerBrowser thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #571923;
+    color: #ffffff;
+    padding: 17px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid #d23d49;
+}
+
+#kkPlayerBrowser tbody td {
+    padding: 15px 12px;
+    text-align: center;
+    white-space: nowrap;
+    background: #141d28;
+    border: none;
+    border-bottom: 1px solid #2b3543;
+    font-variant-numeric: tabular-nums;
+}
+
+#kkPlayerBrowser tbody tr:nth-child(even) td {
+    background: #101822;
+}
+
+#kkPlayerBrowser tbody tr:hover td {
+    background: #242d3a;
+}
+
+/* KEEP PLAYER NAME VISIBLE WHILE SCROLLING */
+
+#kkPlayerBrowser th:first-child,
+#kkPlayerBrowser td:first-child {
+    position: sticky;
+    left: 0;
+    min-width: 210px;
+    text-align: left;
+    padding-left: 20px;
+    border-right: 1px solid #384354;
+}
+
+#kkPlayerBrowser th:first-child {
+    z-index: 3;
+}
+
+#kkPlayerBrowser td:first-child {
+    z-index: 1;
+}
+
+#kkPlayerBrowser td strong {
+    display: block;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+#kkPlayerBrowser td small {
+    display: block;
+    color: #909eae;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* PLAYER ROLE BADGES */
+
+#kkPlayerBrowser .kkPBRole {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #263445;
+    color: #ccd8e7;
+    border: 1px solid #3c4d63;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* PLAYER RATINGS */
+
+#kkPlayerBrowser .kkPBRating {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 35px;
+    min-height: 33px;
+    padding: 5px 8px;
+    border: 1px solid #82652f;
+    border-radius: 6px;
+    background: linear-gradient(
+        145deg,
+        #46351c,
+        #25231e
+    );
+    color: #f5d078;
+    font-family: Orbitron, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* DATA SOURCE NOTE */
+
+#kkPlayerBrowser .kkPBNote {
+    margin-top: 20px;
+    color: #9caaba;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+#kkPlayerBrowser .kkPBNote a {
+    color: #edc479;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    #kkPlayerBrowser .kkPBContainer {
+        padding: 15px;
+    }
+
+    #kkPlayerBrowser .kkPBHeader {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #kkPlayerBrowser .kkPBToolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #kkPlayerBrowser #kkPBSearch {
+        grid-column: 1 / -1;
+    }
+
+    #kkPlayerBrowser .kkPBTabs button {
+        flex: 1;
+    }
+
+    #kkPlayerBrowser th:first-child,
+    #kkPlayerBrowser td:first-child {
+        position: static;
+        min-width: 170px;
+    }
+
+    #kkPlayerBrowser .kkPBTableWrap {
+        max-height: 60dvh;
+    }
+}
