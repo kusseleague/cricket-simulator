@@ -26,6 +26,22 @@
 
     function customLogo(name) {
 
+     if (window.kkVipLeague?.isActive()) {
+
+    const officialLogos = {
+        "Sumit": "milano-gladiators.webp",
+        "Sahib": "vale-titans.webp",
+        "Faizan": "pathans.webp",
+        "Baljot": "punjab-blazers.webp",
+        "Arit": "black-kites.webp",
+        "Aaron": "doaba-royal-eagles.webp"
+    };
+
+    const officialLogo = officialLogos[logoKey(name)];
+
+    if (officialLogo) return officialLogo;
+}
+
         const team = typeof tournamentTeams !== "undefined"
             ? tournamentTeams.find(t => logoKey(t.name) === logoKey(name))
             : null;
