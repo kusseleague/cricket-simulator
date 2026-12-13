@@ -162,6 +162,270 @@ let playoffVenuePlan = {};
   // RANDOM VENUE ASSIGNMENT
   // =====================================
 
+   const playoffDefinitions = {
+    'semi-1': {
+        stage: 'semi',
+        semiNumber: 1,
+        sides: ['1st place', '3rd place']
+    },
+    'semi-2': {
+        stage: 'semi',
+        semiNumber: 2,
+        sides: ['2nd place', '4th place']
+    },
+    qualifier: {
+        stage: 'qualifier',
+        sides: ['1st place', '2nd place']
+    },
+    eliminator: {
+        stage: 'eliminator',
+        sides: ['Qualifier 1 loser', '3rd place']
+    },
+    third: {
+        stage: 'third',
+        sides: ['Qualifier 2 loser', '4th place']
+    },
+    final: {
+        stage: 'final',
+        sides: ['Finalist 1', 'Finalist 2']
+    }
+};
+
+function playoffKey(f) {
+
+    if (!f || f.stage === 'group') return '';
+
+    const key = f.stage === 'semi'
+        ? 'semi-' + f.semiNumber
+        : f.stage;
+
+    return Object.hasOwn(playoffDefinitions, key)
+        ? key : '';
+}
+
+function groupComplete() {
+
+    const groups = fixtures().filter(
+        f => f.stage === 'group'
+    );
+
+    return groups.length > 0 &&
+        groups.every(f => f.played);
+}
+
+function playoffKeys() {
+
+    if (!fixtures().some(f => f.stage === 'group'))
+        return [];
+
+    if (playoffFormat === 'top4' && teams().length >= 4)
+        return ['semi-1', 'semi-2', 'final'];
+
+    if (playoffFormat === 'top3' && teams().length >= 3)
+        return [
+            'qualifier',
+            'eliminator',
+            ...(teams().length >= 4 ? ['third'] : []),
+            'final'
+        ];
+
+    return [];
+}
+
+function missingPlayoffKeys() {
+
+    const existing = new Set(
+        fixtures().map(playoffKey)
+    );
+
+    return playoffKeys().filter(
+        key => !existing.has(key)
+    );
+}
+
+function fixtureInProgress(f) {
+
+    return f &&
+        fixtures()[currentTournamentFixtureIndex] === f &&
+        (
+            present($('matchSetup')) ||
+            (
+                present($('matchArea')) &&
+                (
+                    !matchOver ||
+                    (
+                        typeof pendingKnockoutSuperOver !== 'undefined' &&
+                        pendingKnockoutSuperOver
+                    )
+                )
+            )
+        );
+}
+
+window.kkGetPlayoffVenuePlan = () => ({
+    ...playoffVenuePlan
+});
+
+window.kkSetPlayoffVenuePlan = values => {
+
+    playoffVenuePlan = {};
+
+    if (!values || typeof values !== 'object' ||
+        Array.isArray(values)) return;
+
+    for (const key of Object.keys(playoffDefinitions)) {
+
+        if (
+            typeof values[key] === 'string' &&
+            options().some(([id]) => id === values[key])
+        ) {
+            playoffVenuePlan[key] = values[key];
+        }
+    }
+};
+
+function applyPlayoffVenuePlan() {
+
+    for (const f of fixtures()) {
+
+        const key = playoffKey(f);
+
+        if (
+            key &&
+            !f.played &&
+            !fixtureInProgress(f) &&
+            playoffVenuePlan[key]
+        ) {
+            f.scheduleVenue = playoffVenuePlan[key];
+        }
+    }
+}
+
+window.kkApplyPlayoffVenuePlan = applyPlayoffVenuePlan;
+
+function playoffSides(key) {
+
+    if (key === 'final') {
+
+        return playoffFormat === 'top4'
+            ? ['Winner of SF 1', 'Winner of SF 2']
+            : ['Winner of Qualifier 1', 'Winner of Qualifier 2'];
+    }
+
+    return playoffDefinitions[key].sides;
+}
+
+function venuePicker(key, value) {
+
+    return `
+        <select
+            data-kk-playoff-venue="${esc(key)}"
+            aria-label="Choose ${esc(heading(playoffDefinitions[key], 0))} stadium"
+            style="position:relative;z-index:1;margin-top:6px;padding:6px 8px;font-size:11px">
+
+            <option value="" disabled ${!value ? 'selected' : ''}>
+                Select stadium
+            </option>
+
+            ${options().filter(([id]) => id).map(([id, label]) => `
+                <option value="${esc(id)}"
+                    ${id === value ? 'selected' : ''}>
+                    ${esc(label)}
+                </option>
+            `).join('')}
+
+        </select>
+    `;
+}
+
+function playoffPlaceholder(key) {
+
+    const def = playoffDefinitions[key];
+
+    const v = playoffVenuePlan[key] || '';
+
+    const sides = playoffSides(key);
+
+    const reason = groupComplete()
+        ? 'AWAITING QUALIFICATION'
+        : 'GROUP STAGE IN PROGRESS';
+
+    return `
+        <div class="kkFixtureCard"
+             data-kk-playoff-placeholder="${esc(key)}">
+
+            <div class="kkFixtureVenue">
+
+                ${image(v) ? `
+                    <img src="${esc(image(v))}"
+                         loading="lazy" alt="">
+                ` : ''}
+
+                <span>${esc(heading(def, 0))}</span>
+                <strong>${esc(venueLabel(v))}</strong>
+
+                ${venuePicker(key, v)}
+
+            </div>
+
+            <div class="kkFixtureMatchup">
+
+                <div class="kkFixtureTeam">
+                    <strong>${esc(sides[0])}</strong>
+                    <small>TBD</small>
+                </div>
+
+                <div class="kkFixtureVS">VS</div>
+
+                <div class="kkFixtureTeam">
+                    <strong>${esc(sides[1])}</strong>
+                    <small>TBD</small>
+                </div>
+
+            </div>
+
+            <div class="kkFixtureAction">
+
+                <span class="kkStatus">${reason}</span>
+
+                <button type="button"
+                        class="kkBtn ghost"
+                        disabled>
+                    LOCKED
+                </button>
+
+            </div>
+
+        </div>
+    `;
+}
+
+function selectPlayoffVenue(key, venue) {
+
+    if (
+        !playoffKeys().includes(key) &&
+        !fixtures().some(f => playoffKey(f) === key)
+    ) return;
+
+    if (!options().some(([id]) => id === venue && id))
+        return;
+
+    const f = fixtures().find(
+        x => playoffKey(x) === key
+    );
+
+    if (f && (f.played || fixtureInProgress(f)))
+        return;
+
+    playoffVenuePlan[key] = venue;
+
+    applyPlayoffVenuePlan();
+
+    window.stumpsTournamentSaves?.save(true);
+
+    renderFixtures();
+}
+
   function assignVenues(){
 
     if (!pool.length) return;
