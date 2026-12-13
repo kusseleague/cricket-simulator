@@ -1,0 +1,340 @@
+/* KWICK KRICK — VIP FRANCHISE GRAPHICS */
+
+#kkFranchiseDirectory {
+    margin: 35px 0;
+    padding: 28px;
+    border: 1px solid #40382a;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #131b26, #090e15);
+    scroll-margin-top: 24px;
+}
+
+#kkFranchiseDirectory * {
+    box-sizing: border-box;
+}
+
+#kkFranchiseDirectory h2 {
+    font-family: Orbitron, sans-serif;
+    color: #f5f6fa;
+    font-size: clamp(21px, 3vw, 32px);
+    text-transform: uppercase;
+}
+
+#kkFranchiseDirectory .kkFranchiseSubtitle {
+    margin: 10px 0 25px;
+    color: #aeb8c5;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* TEAM DIRECTORY */
+
+#kkFranchiseDirectory .kkFranchiseGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#kkFranchiseDirectory .kkFranchiseCard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 285px;
+    padding: 22px 12px;
+    margin: 0;
+    border: 1px solid var(--team-secondary);
+    border-radius: 14px;
+    background:
+        radial-gradient(
+            ellipse at 50% 22%,
+            var(--team-primary),
+            transparent 75%
+        ),
+        #080c12;
+    color: white;
+    cursor: pointer;
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s,
+        border-color 0.25s;
+}
+
+#kkFranchiseDirectory .kkFranchiseCard::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: repeating-linear-gradient(
+        125deg,
+        transparent 0,
+        transparent 45px,
+        var(--team-accent) 46px,
+        var(--team-accent) 48px,
+        transparent 49px,
+        transparent 85px
+    );
+    opacity: 0.17;
+}
+
+#kkFranchiseDirectory .kkFranchiseCard::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--team-accent),
+        var(--team-secondary),
+        var(--team-accent)
+    );
+}
+
+#kkFranchiseDirectory .kkFranchiseCard:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 0 24px color-mix(
+            in srgb,
+            var(--team-secondary) 28%,
+            transparent
+        );
+    filter: none;
+}
+
+#kkFranchiseDirectory button:focus-visible {
+    outline: 3px solid #f5cd76;
+    outline-offset: 4px;
+}
+
+/* CHAMPIONSHIP STARS */
+
+#kkFranchiseDirectory .kkFranchiseStars {
+    color: #f4c963;
+    font-size: 23px;
+    min-height: 30px;
+    letter-spacing: 6px;
+    text-shadow: 0 0 12px #edb63866;
+}
+
+/* TEAM CREST */
+
+#kkFranchiseDirectory .kkFranchiseCrest {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 142px;
+    height: 142px;
+    flex-shrink: 0;
+    margin: 8px auto 16px;
+    border-radius: 20px;
+    background: #050607;
+    border: 1px solid var(--team-secondary);
+    box-shadow: 0 12px 30px #0008;
+    overflow: hidden;
+}
+
+#kkFranchiseDirectory .kkFranchiseCrest span {
+    color: var(--team-secondary);
+    font-family: Orbitron, sans-serif;
+    font-weight: 900;
+    font-size: 35px;
+}
+
+#kkFranchiseDirectory .kkFranchiseCrest img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+}
+
+#kkFranchiseDirectory [hidden] {
+    display: none !important;
+}
+
+/* TEAM NAME */
+
+#kkFranchiseDirectory .kkFranchiseName {
+    font-family: Orbitron, sans-serif;
+    font-weight: 800;
+    font-size: clamp(13px, 1.5vw, 19px);
+    line-height: 1.4;
+    text-align: center;
+    color: white;
+    text-transform: uppercase;
+}
+
+#kkFranchiseDirectory .kkFranchiseOwner {
+    font-size: 12px;
+    margin-top: 7px;
+    color: #bdc5cf;
+    font-weight: 500;
+}
+
+/* DEFENDING CHAMPIONS */
+
+#kkFranchiseDirectory .kkChampionBadge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 10px;
+    border: 1px solid #b38b36;
+    border-radius: 5px;
+    background: #312512;
+    color: #f4cc75;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* INDIVIDUAL FRANCHISE PROFILE */
+
+#kkFranchiseDirectory .kkFranchiseBack {
+    margin-bottom: 18px;
+    padding: 10px 17px;
+    background: #14202c;
+    color: #f5f6fa;
+    border: 1px solid #465568;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+#kkFranchiseDirectory .kkFranchiseHero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    min-height: 270px;
+    padding: 35px;
+    border: 1px solid var(--team-secondary);
+    border-radius: 15px;
+    border-bottom: 5px solid var(--team-secondary);
+    background: linear-gradient(
+        115deg,
+        var(--team-primary),
+        #080c12 80%
+    );
+}
+
+#kkFranchiseDirectory .kkFranchiseHero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        130deg,
+        transparent 42%,
+        var(--team-accent) 43%,
+        transparent 52%,
+        var(--team-secondary) 54%,
+        transparent 56%
+    );
+    opacity: 0.22;
+}
+
+#kkFranchiseDirectory .kkFranchiseHero h2 {
+    font-size: clamp(25px, 4vw, 48px);
+    margin: 12px 0;
+}
+
+#kkFranchiseDirectory .kkFranchiseHero .kkFranchiseCrest {
+    width: 205px;
+    height: 205px;
+    margin: 0;
+}
+
+/* OWNER / CAPTAIN / VENUE / TITLES */
+
+#kkFranchiseDirectory .kkFranchiseInfo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+#kkFranchiseDirectory .kkFranchiseInfo > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #14202c;
+    border: 1px solid #344359;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+#kkFranchiseDirectory .kkFranchiseInfo small {
+    color: #bdc6d2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+#kkFranchiseDirectory .kkFranchiseInfo strong {
+    color: white;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 850px) {
+
+    #kkFranchiseDirectory .kkFranchiseGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #kkFranchiseDirectory .kkFranchiseInfo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    #kkFranchiseDirectory {
+        padding: 14px;
+    }
+
+    #kkFranchiseDirectory .kkFranchiseGrid {
+        gap: 10px;
+    }
+
+    #kkFranchiseDirectory .kkFranchiseCard {
+        min-height: 240px;
+        padding: 15px 8px;
+    }
+
+    #kkFranchiseDirectory .kkFranchiseCrest {
+        width: 100px;
+        height: 100px;
+    }
+
+    #kkFranchiseDirectory .kkFranchiseHero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+    #kkFranchiseDirectory .kkFranchiseHero .kkFranchiseCrest {
+        width: 150px;
+        height: 150px;
+    }
+
+    #kkFranchiseDirectory .kkFranchiseInfo > div {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #kkFranchiseDirectory .kkFranchiseCard {
+        transition: none;
+    }
+}
