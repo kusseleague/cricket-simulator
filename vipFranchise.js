@@ -12,7 +12,7 @@
             captain: "MS Dhoni",
             ground: "Abu Dhabi",
             titles: ["SZN 1"],
-            logo: "punjab-blazers",
+            logo: "punjabblazersFirefly",
             primary: "#b61225",
             secondary: "#d9a441",
             accent: "#070707"
@@ -24,7 +24,7 @@
             captain: "Hashim Amla",
             ground: "Chennai",
             titles: ["SZN 4", "SZN 6"],
-            logo: "black-kites",
+            logo: "blackkitesFirefly",
             primary: "#161616",
             secondary: "#f4cf32",
             accent: "#b91024"
@@ -36,7 +36,7 @@
             captain: "Rohit Sharma",
             ground: "Milano",
             titles: ["SZN 7", "SZN 8"],
-            logo: "milano-gladiators",
+            logo: "milanogladiatorsFirefly",
             primary: "#a00819",
             secondary: "#e71930",
             accent: "#090909",
@@ -49,7 +49,7 @@
             captain: "David Warner",
             ground: "Mumbai",
             titles: [],
-            logo: "doaba-royal-eagles",
+            logo: "doabaroyaleaglesFirefly",
             primary: "#063c85",
             secondary: "#32cfff",
             accent: "#ff781c"
@@ -61,7 +61,7 @@
             captain: "Matthew Hayden",
             ground: "New York & The Vale",
             titles: ["SZN 5"],
-            logo: "vale-titans",
+            logo: "valetitansFirefly",
             primary: "#073c36",
             secondary: "#e5b74a",
             accent: "#d7ad27"
@@ -73,7 +73,7 @@
             captain: "Virat Kohli",
             ground: "Dubai",
             titles: ["SZN 2", "SZN 3"],
-            logo: "pathans",
+            logo: "pathansFirefly",
             primary: "#15442e",
             secondary: "#e6bb55",
             accent: "#ffffff"
