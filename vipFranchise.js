@@ -280,12 +280,32 @@
         showTeams();
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded", initVIP
-        );
-    } else {
-        initVIP();
+  function startVIP() {
+
+    initVIP();
+
+    if (document.getElementById("kkFranchiseDirectory")) {
+        return;
     }
 
-})();
+    const observer = new MutationObserver(() => {
+
+        initVIP();
+
+        if (document.getElementById("kkFranchiseDirectory")) {
+            observer.disconnect();
+        }
+
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startVIP);
+} else {
+    startVIP();
+}
