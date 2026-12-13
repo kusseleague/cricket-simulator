@@ -22,6 +22,7 @@
     if (!Array.isArray(tournamentTeams) || !tournamentTeams.length) {
       throw Error('Create a tournament before saving.');
     }
+     window.kkApplyPlayoffVenuePlan?.();
     const teamIds = new Map(tournamentTeams.map((t, i) => [t, i]));
     const id = t => t == null ? null : teamIds.get(t);
     const fixtures = tournamentFixtures.map(f => ({
