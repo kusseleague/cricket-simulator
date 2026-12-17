@@ -75,33 +75,108 @@
     tab = next;
     refresh();
   };
-  // Wrap rather than modify the existing engine. This preserves all tournament logic.
+   let archiveFixture = null;
+
   const originalStart = window.startMatch;
+
   window.startMatch = function (...args) {
     history = [[{balls:0,runs:0}], []];
     cards = [null, null];
+
     const result = originalStart.apply(this, args);
-    names = [currentFirstInningsTeam?.name || 'Team batting first', currentSecondInningsTeam?.name || 'Team batting second'];
+
+    archiveFixture =
+      tournamentFixtures[currentTournamentFixtureIndex] || null;
+
+    names = [
+      currentFirstInningsTeam?.name || 'First innings',
+      currentSecondInningsTeam?.name || 'Second innings'
+    ];
+
     capture(0, 0, 0, 0);
     window.stumpsCloseStats();
+
     return result;
   };
+
   const originalNext = window.nextBall;
+
   window.nextBall = function (...args) {
     if (matchOver) return;
+
     const wasSecond = secondInnings;
-    const beforeB = balls, beforeR = score, beforeW = wickets;
+
+    const batRefs = Object.fromEntries(
+      battingTeam.map(p => [p.name, batsmanStats[p.name]])
+    );
+
+    const bowlRefs = Object.fromEntries(
+      bowlingTeam.map(p => [p.name, bowlerStats[p.name]])
+    );
+
     const result = originalNext.apply(this, args);
+
     if (!wasSecond && secondInnings) {
       record(0, firstInningsBalls, firstInningsScore);
-      if (cards[0]) { cards[0].balls = firstInningsBalls; cards[0].runs = firstInningsScore; cards[0].wickets = firstInningsWickets; }
+
+      if (cards[0]) {
+        cards[0].balls = firstInningsBalls;
+        cards[0].runs = firstInningsScore;
+        cards[0].wickets = firstInningsWickets;
+        cards[0].batters = clone(batRefs);
+        cards[0].bowlers = clone(bowlRefs);
+      }
+
       capture(1, balls, score, wickets);
-    } else if (!wasSecond) {
-      capture(0, balls, score, wickets);
+
     } else {
-      capture(1, balls, score, wickets);
+      capture(wasSecond ? 1 : 0, balls, score, wickets);
     }
+
     refresh();
+
     return result;
   };
+
+  const originalFinish = window.finishMatch;
+
+  window.finishMatch = function (winner, finalScore) {
+
+    try {
+      const fixture =
+        tournamentFixtures[currentTournamentFixtureIndex];
+
+      if (
+        fixture &&
+        fixture === archiveFixture &&
+        !fixture.played &&
+        !fixture.matchCentre &&
+        !matchOver &&
+        secondInnings &&
+        !fixture.decidedBySuperOver &&
+        cards[0]?.runs === firstInningsScore &&
+        cards[0]?.balls === firstInningsBalls &&
+        score === finalScore
+      ) {
+
+        capture(1, balls, score, wickets);
+
+        fixture.matchCentre = {
+          version: 1,
+          recordedAt: new Date().toISOString(),
+          venue: document.getElementById('venueSelect')?.value,
+          names: [...names],
+          innings: clone(cards),
+          history: clone(history)
+        };
+
+      }
+
+    } catch (error) {
+      console.warn('[Match Centre]', error);
+    }
+
+    return originalFinish.apply(this, arguments);
+  };
+
 })();
