@@ -2186,6 +2186,10 @@ hook('playTournamentMatch',(original,a)=>{
         STANDINGS
       </button>
 
+      <button type="button" data-kk-tab="leaderboard" aria-selected="false">
+    LEADERBOARD
+</button>
+
       <button type="button" data-kk-tab="editor" aria-selected="false">
         SCHEDULE EDITOR
       </button>
