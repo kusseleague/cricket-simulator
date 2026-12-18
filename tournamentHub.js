@@ -2202,6 +2202,8 @@ hook('playTournamentMatch',(original,a)=>{
 
     <div data-kk-panel="table" id="kkTableHost" class="kkPanel" hidden></div>
 
+    <div data-kk-panel="leaderboard" id="kkLeaderboardHost" class="kkPanel" hidden></div>
+
     <div data-kk-panel="editor" id="kkEditorHost" class="kkPanel" hidden></div>
 
   </div>
