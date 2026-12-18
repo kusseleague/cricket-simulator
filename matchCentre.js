@@ -392,9 +392,115 @@
             font-family:Inter,Arial,sans-serif;
         }
 
-        #kkMatchCentre::backdrop {
-            background:rgba(0,0,0,.85);
-        }
+      @property --kkRadarAngle {
+    syntax:"<angle>";
+    inherits:false;
+    initial-value:0deg;
+}
+
+#kkMatchCentre::backdrop {
+
+    background-color:rgba(3,8,15,.89);
+
+    background-image:
+
+        radial-gradient(
+            circle closest-side,
+            transparent 24%,
+            #d4ae4825 25%,
+            transparent 26% 49%,
+            #d4ae4825 50%,
+            transparent 51% 74%,
+            #d4ae4835 75%,
+            transparent 76% 96%,
+            #d4ae4825 97%,
+            transparent 98%
+        ),
+
+        conic-gradient(
+            from var(--kkRadarAngle),
+            transparent 0deg 300deg,
+            #d4ae4805 320deg,
+            #d4ae4830 359deg,
+            transparent 360deg
+        ),
+
+        radial-gradient(
+            circle closest-side,
+            transparent 24%,
+            #38bdf825 25%,
+            transparent 26% 49%,
+            #38bdf825 50%,
+            transparent 51% 74%,
+            #38bdf835 75%,
+            transparent 76% 96%,
+            #38bdf825 97%,
+            transparent 98%
+        ),
+
+        conic-gradient(
+            from calc(360deg - var(--kkRadarAngle)),
+            transparent 0deg 300deg,
+            #38bdf805 320deg,
+            #38bdf830 359deg,
+            transparent 360deg
+        ),
+
+        linear-gradient(
+            90deg,
+            transparent 49.7%,
+            #d4ae4830 50%,
+            transparent 50.3%
+        ),
+
+        linear-gradient(
+            0deg,
+            transparent 49.7%,
+            #38bdf830 50%,
+            transparent 50.3%
+        );
+
+    background-size:
+        250px 250px,
+        250px 250px,
+        290px 290px,
+        290px 290px,
+        250px 250px,
+        290px 290px;
+
+    background-position:
+        8% 32%,
+        8% 32%,
+        92% 68%,
+        92% 68%,
+        8% 32%,
+        92% 68%;
+
+    background-repeat:no-repeat;
+
+    animation:kkRadarRotation 18s linear infinite;
+}
+
+@keyframes kkRadarRotation {
+    from {
+        --kkRadarAngle:0deg;
+    }
+    to {
+        --kkRadarAngle:360deg;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #kkMatchCentre::backdrop {
+        animation:none;
+    }
+}
+
+@media(max-width:1250px) {
+    #kkMatchCentre::backdrop {
+        background-image:none;
+    }
+}
 
         .kkMCHead {
             display:flex;
