@@ -811,7 +811,7 @@ function switchTab(value){
     if(value==='squads'&&!$('tournamentPlayerList'))renderSquads();
 
     if(value==='table')refreshTableLogos();
-
+if(value==='leaderboard')window.kkLeaderboard?.render();
   }
 
  function showScreen(value){
