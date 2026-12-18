@@ -606,6 +606,12 @@ function renderFixtures(){
                         <div class="kkWinner">${result}</div>
                         ${rounds}
 
+                        <button type="button"
+    class="kkBtn ghost"
+    onclick="kkMatchCentre.open(${i})">
+    MATCH CENTRE →
+</button>
+
                     ` : playoffLocked ? `
 
                         <span class="kkStatus">
