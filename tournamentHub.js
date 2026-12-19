@@ -51,6 +51,7 @@
     capetown:'capetownevening.webp',
     johannesburg:'johannesburgstadium.jpg',
     harare:'harare.webp',
+    entebbe:'UGANDA.png',
     auckland:'FADED AUCKLAND.png',
     newyork:'NEWYORKFADED.jpg',
     gospeloak:'gospeloak.jpeg.jpeg',
