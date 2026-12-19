@@ -29,6 +29,7 @@
         ["gospeloak","Gospel Oak","United Kingdom",51.55,-0.15],
         ["vale","The Vale · Bilston","United Kingdom",52.57,-2.07],
         ["harare","Harare","Zimbabwe",-17.83,31.05],
+        ["entebbe","Entebbe","Uganda",0.06,32.46],
         ["johannesburg","Johannesburg","South Africa",-26.20,28.05]
 
     ].map(([id,name,country,lat,lon]) => ({
