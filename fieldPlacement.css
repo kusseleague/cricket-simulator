@@ -1,0 +1,376 @@
+/* KWICK KRICK SIM — FIELD PLACEMENT */
+
+#kkFieldButton[hidden] {
+    display: none !important;
+}
+
+#kkFieldDialog {
+    box-sizing: border-box;
+    width: min(94vw, 660px);
+    max-width: none;
+    max-height: 92dvh;
+    overflow: auto;
+    padding: 0;
+    color: #edf3ef;
+    background: #111d27;
+    border: 1px solid #57634e;
+    border-radius: 16px;
+    box-shadow: 0 18px 80px #000b;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+#kkFieldDialog *,
+#kkFieldDialog *::before,
+#kkFieldDialog *::after {
+    box-sizing: border-box;
+}
+
+#kkFieldDialog::backdrop {
+    background: #040811cc;
+    backdrop-filter: blur(4px);
+}
+
+#kkFieldDialog .kkfp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #d9aa51;
+    background: #182531;
+}
+
+#kkFieldDialog h2 {
+    margin: 5px 0 0;
+    color: #f5f7fa;
+    font-size: clamp(19px, 4vw, 27px);
+}
+
+#kkFieldDialog .kkfp-header small {
+    color: #f4bd5e;
+    letter-spacing: 1.5px;
+    font-size: 10px;
+}
+
+#kkFieldDialog .kkfp-content {
+    padding: 16px 20px 20px;
+}
+
+#kkFieldDialog .kkfp-phase {
+    color: #f5c66d;
+    text-align: center;
+    font-weight: 700;
+    font-size: 12px;
+    margin: 0 0 12px;
+    letter-spacing: 1px;
+}
+
+/* CRICKET GROUND */
+
+#kkFieldDialog .kkfp-ground {
+    position: relative;
+    width: min(100%, 520px);
+    aspect-ratio: 400 / 360;
+    margin: auto;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #ffffff08 0 5%,
+            transparent 5% 11%
+        ),
+        radial-gradient(
+            ellipse,
+            #28694b 0%,
+            #133b2b 82%
+        );
+
+    border: 2px solid #85b88b;
+    border-radius: 50%;
+    box-shadow: inset 0 0 30px #081e19;
+}
+
+#kkFieldDialog .kkfp-ring {
+    position: absolute;
+    inset: 23.6% 25.5%;
+    border: 1.5px dashed #b7d6b5bb;
+    border-radius: 50%;
+}
+
+#kkFieldDialog .kkfp-pitch {
+    position: absolute;
+    left: 47.5%;
+    top: 40%;
+    width: 5%;
+    height: 21%;
+    border-radius: 2px;
+    background: #bca879;
+    border: 1px solid #e4ce9c;
+}
+
+#kkFieldDialog .kkfp-pitch::before,
+#kkFieldDialog .kkfp-pitch::after {
+    content: "";
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    height: 1px;
+    background: #fff5d6;
+}
+
+#kkFieldDialog .kkfp-pitch::before {
+    top: 14%;
+}
+
+#kkFieldDialog .kkfp-pitch::after {
+    bottom: 14%;
+}
+
+#kkFieldDialog .kkfp-side {
+    position: absolute;
+    top: 50%;
+    color: #bcdbbf;
+    font-size: clamp(7px, 1.8vw, 10px);
+    opacity: .75;
+}
+
+#kkFieldDialog .kkfp-off {
+    left: 3%;
+}
+
+#kkFieldDialog .kkfp-leg {
+    right: 3%;
+}
+
+/* WICKETKEEPER AND BOWLER */
+
+#kkFieldDialog .kkfp-fixed {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border: 1px solid #e9f5ff;
+    background: #75cef9;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#kkFieldDialog .kkfp-keeper {
+    top: 35.6%;
+}
+
+#kkFieldDialog .kkfp-bowler {
+    top: 64.2%;
+}
+
+#kkFieldDialog .kkfp-fixed span,
+#kkFieldDialog .kkfp-position-name {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 1px);
+    transform: translateX(-50%);
+    color: #ffefca;
+    font-size: clamp(8px, 1.9vw, 11px);
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #001a09,
+                 0 0 4px #001a09;
+    pointer-events: none;
+}
+
+#kkFieldDialog .kkfp-fixed span {
+    color: #c5efff;
+}
+
+#kkFieldDialog .kkfp-bowler span {
+    top: calc(100% + 1px);
+    bottom: auto;
+}
+
+/* INTERACTIVE FIELDERS */
+
+#kkFieldDialog .kkfp-marker {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    min-width: 0;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#kkFieldDialog .kkfp-dot {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid #c6e1c380;
+    border-radius: 50%;
+    background: transparent;
+}
+
+#kkFieldDialog .kkfp-marker.occupied .kkfp-dot {
+    width: 13px;
+    height: 13px;
+    background: #fac05b;
+    border-color: #ffe6ab;
+    box-shadow: 0 0 8px #fac05b55;
+}
+
+#kkFieldDialog .kkfp-marker.selected .kkfp-dot {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+#kkFieldDialog .kkfp-marker:hover .kkfp-dot,
+#kkFieldDialog .kkfp-marker:focus-visible .kkfp-dot {
+    outline: 2px solid #fff;
+}
+
+#kkFieldDialog .kkfp-position-name {
+    bottom: 80%;
+}
+
+/* FIELD STATISTICS */
+
+#kkFieldDialog .kkfp-metrics,
+#kkFieldDialog .kkfp-move {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+#kkFieldDialog .kkfp-metrics > div {
+    background: #192834;
+    border: 1px solid #43515c;
+    border-radius: 8px;
+    padding: 10px;
+    color: #aabcc8;
+    font-size: 12px;
+}
+
+#kkFieldDialog .kkfp-metrics strong {
+    display: block;
+    color: #fac05b;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+/* FIELD PRESETS */
+
+#kkFieldDialog .kkfp-subhead {
+    margin-top: 15px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+}
+
+#kkFieldDialog #kkfpPreset {
+    font-weight: 400;
+    color: #f5c66d;
+}
+
+#kkFieldDialog .kkfp-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 7px;
+}
+
+#kkFieldDialog button:not(.kkfp-marker) {
+    border: 1px solid #50606b;
+    border-radius: 7px;
+    padding: 10px 8px;
+    margin: 0;
+    cursor: pointer;
+    background: #1c2d39;
+    color: #eff5fb;
+    font: 700 12px Arial, sans-serif;
+    box-shadow: none;
+}
+
+#kkFieldDialog .kkfp-presets button[aria-pressed="true"],
+#kkFieldDialog #kkfpMove {
+    background: #f2ba58;
+    color: #171e24;
+    border-color: #ffcf79;
+}
+
+/* MANUAL POSITION SELECTION */
+
+#kkFieldDialog #kkfpMove {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#kkFieldDialog #kkfpMove:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#kkFieldDialog .kkfp-move label {
+    font-size: 12px;
+    color: #c4d2da;
+    min-width: 0;
+}
+
+#kkFieldDialog select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 5px 0 0;
+    padding: 9px 6px;
+    color: #eaf0f5;
+    background: #182630;
+    border: 1px solid #53616e;
+    border-radius: 6px;
+    font: 12px Arial, sans-serif;
+}
+
+#kkFieldDialog #kkfpFeedback {
+    color: #f2c678;
+    font-size: 12px;
+    min-height: 16px;
+    margin: 10px 0;
+}
+
+#kkFieldDialog .kkfp-note {
+    color: #aabcc8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 450px) {
+
+    #kkFieldDialog .kkfp-content,
+    #kkFieldDialog .kkfp-header {
+        padding: 12px;
+    }
+
+    #kkFieldDialog .kkfp-marker {
+        width: 23px;
+        height: 23px;
+    }
+
+    #kkFieldDialog .kkfp-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    #kkFieldDialog .kkfp-marker.occupied .kkfp-dot {
+        width: 10px;
+        height: 10px;
+    }
+}
