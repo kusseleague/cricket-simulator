@@ -33,6 +33,7 @@
         ["guyana","Guyana · Providence","Guyana",6.76,-58.18],
         ["florida","Florida · Lauderhill","USA",26.14,-80.22],
         ["losangeles","Los Angeles · Pomona","USA",34.06,-117.77],
+        ["amsterdam","Amsterdam · VRA","Netherlands",52.32,4.83],
         ["johannesburg","Johannesburg","South Africa",-26.20,28.05]
 
     ].map(([id,name,country,lat,lon]) => ({
