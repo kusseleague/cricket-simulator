@@ -30,6 +30,9 @@
         ["vale","The Vale · Bilston","United Kingdom",52.57,-2.07],
         ["harare","Harare","Zimbabwe",-17.83,31.05],
         ["entebbe","Entebbe","Uganda",0.06,32.46],
+        ["guyana","Guyana · Providence","Guyana",6.76,-58.18],
+        ["florida","Florida · Lauderhill","USA",26.14,-80.22],
+        ["losangeles","Los Angeles · Pomona","USA",34.06,-117.77],
         ["johannesburg","Johannesburg","South Africa",-26.20,28.05]
 
     ].map(([id,name,country,lat,lon]) => ({
