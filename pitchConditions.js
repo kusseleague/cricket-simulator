@@ -203,6 +203,27 @@ const pitchConditions = {
         0.95, 1.02
     ),
 
+    guyana: createPitch(
+    "Guyana",
+    152, 40, 40, 35, 90,
+    1.02, 0.91, 1.10,
+    1.01, 0.94
+),
+
+florida: createPitch(
+    "Florida",
+    158, 50, 65, 50, 70,
+    0.98, 0.94, 1.06,
+    0.97, 0.96
+),
+
+losangeles: createPitch(
+    "Los Angeles",
+    135, 25, 85, 70, 90,
+    1.04, 0.84, 1.16,
+    0.95, 0.94
+),
+
     entebbe: createPitch(
     "Entebbe",
     135, 30, 60, 45, 85,
