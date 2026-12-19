@@ -58,7 +58,7 @@
             name: "The Vale Titans",
             short: "VT",
             owner: "Sahib Singh Gill",
-            captain: "Matthew Hayden",
+            captain: "Jason Holder",
             ground: "New York & The Vale",
             titles: ["SZN 5"],
             logo: "valetitansFirefly",
