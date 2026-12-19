@@ -194,7 +194,13 @@
 
             <div class="kkg-photo">
 
-                <img src="${v.id === 'entebbe' ? 'UGANDA.png' : v.id + '.webp'}"
+<img src="${({
+    entebbe:'UGANDA.png',
+    guyana:'Guyana.png',
+    florida:'florida.avif',
+    losangeles:'LOS ANGELES.png'
+})[v.id] || v.id + '.webp'}"
+
                      alt=""
                      onerror="this.style.display='none'">
 
