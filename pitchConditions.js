@@ -189,6 +189,13 @@ const pitchConditions = {
         0.95, 0.98
     ),
 
+    amsterdam: createPitch(
+    "Amsterdam",
+    165, 55, 60, 50, 75,
+    1.00, 0.97, 1.03,
+    0.99, 0.96
+),
+
     gospeloak: createPitch(
         "Gospel Oak",
         145, 40, 75, 70, 40,
