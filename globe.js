@@ -191,21 +191,22 @@
             return;
         }
 
-        $("kkgProfile").innerHTML = `
+     $("kkgProfile").innerHTML = `
 
-            <div class="kkg-photo">
+    <div class="kkg-photo">
 
-<img src="${({
-    entebbe:'UGANDA.png',
-    guyana:'Guyana.png',
-    florida:'florida.avif',
-    losangeles:'LOS ANGELES.png'
-})[v.id] || v.id + '.webp'}"
+        <img src="${({
+            entebbe:'UGANDA.png',
+            guyana:'Guyana.png',
+            florida:'florida.avif',
+            losangeles:'LOS ANGELES.png',
+            amsterdam:'AMSTERDAM.png'
+        })[v.id] || v.id + '.webp'}"
 
-                     alt=""
-                     onerror="this.style.display='none'">
+        alt=""
+        onerror="this.style.display='none'">
 
-                <div>
+        <div>
                     <small>${esc(v.country)}</small>
                     <h2>${esc(v.name)}</h2>
                 </div>
