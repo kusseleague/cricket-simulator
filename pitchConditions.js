@@ -203,6 +203,13 @@ const pitchConditions = {
         0.95, 1.02
     ),
 
+    entebbe: createPitch(
+    "Entebbe",
+    135, 30, 60, 45, 85,
+    0.96, 0.85, 1.15,
+    0.95, 0.94
+),
+
     harare: createPitch(
         "Harare",
         158, 45, 55, 45, 75,
