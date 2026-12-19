@@ -191,7 +191,7 @@
 
             <div class="kkg-photo">
 
-                <img src="${v.id}.webp"
+                <img src="${v.id === 'entebbe' ? 'UGANDA.png' : v.id + '.webp'}"
                      alt=""
                      onerror="this.style.display='none'">
 
