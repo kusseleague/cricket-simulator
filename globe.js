@@ -717,7 +717,7 @@
 
                             <strong>World venue explorer</strong>
 
-                            <small>25 configured venues</small>
+                            <small>${venues.length} configured venues</small>
 
                         </div>
 
