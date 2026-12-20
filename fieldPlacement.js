@@ -481,7 +481,7 @@
 
                     Gold: fielders · Blue: bowler &amp; wicketkeeper
                     <br>
-                    Visual placement only — does not affect ball outcomes yet.
+                   Field placements influence catching chances, singles and boundary protection. Pitch conditions remain the primary influence.
 
                 </small>
 
