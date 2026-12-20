@@ -976,11 +976,19 @@ function nextSuperOverBall(){
 
     // Use the existing Season 9 probability engine
 
-    let result = s9SimulateBall(
-        live.striker,
-        live.bowler,
-        matchContext
-    );
+   let result =
+    typeof window.kkFieldSimulateBall === "function"
+        ? window.kkFieldSimulateBall(
+            striker,
+            currentBowler,
+            matchContext,
+            freeHit
+        )
+        : s9SimulateBall(
+            striker,
+            currentBowler,
+            matchContext
+        );
 
     let message = "";
 
