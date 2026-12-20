@@ -2121,11 +2121,19 @@ function nextBall(){
     // SEASON 9 - SIMULATE DELIVERY
     // =====================================
 
-    let result = s9SimulateBall(
-        striker,
-        currentBowler,
-        matchContext
-    );
+ let result =
+    typeof window.kkFieldSimulateBall === "function"
+        ? window.kkFieldSimulateBall(
+            striker,
+            currentBowler,
+            matchContext,
+            freeHit
+        )
+        : s9SimulateBall(
+            striker,
+            currentBowler,
+            matchContext
+        );
 
 // ===================================
 // WICKET
