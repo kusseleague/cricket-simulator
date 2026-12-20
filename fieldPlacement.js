@@ -572,7 +572,8 @@
                 return {
                     phase: state.phase,
                     preset: state.preset,
-                    positions: [...state.field],
+                   positions: [...state.field],
+baseline: formations[state.phase].balanced.split(" "),
                     outside: outside(state.field)
                 };
             }
