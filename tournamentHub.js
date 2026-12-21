@@ -1708,19 +1708,31 @@ hook('playTournamentMatch',(original,a)=>{
 
       }
 
-      if(mode())assignVenues();
+     if(mode())assignVenues();
 
-      const result=original(...a);
+const launch = () => {
 
-      if(mode()&&present($('matchSetup'))){
+    const result = original(...a);
+
+    if(mode() && present($('matchSetup'))){
 
         hero(a[0]);
 
         scrollTop();
 
-      }
+    }
 
-      return result;
+    return result;
+};
+
+if(mode() &&
+   window.kkVipMatchIntro?.open(f, launch)){
+
+    return;
+
+}
+
+return launch();
 
     });
 
