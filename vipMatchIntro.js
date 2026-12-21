@@ -235,7 +235,7 @@
 
         // Support both JPEG filename extensions.
 
-        const extensions = [".jpg", ".jpeg"];
+      const extensions = [".jpeg", ".jpg"];
 
         let attempt = 0;
 
