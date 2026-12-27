@@ -361,7 +361,13 @@
 
       const result=originalDecision.apply(this,args);
 
-      picker(false);
+      if (!window.kkMatchXI?.open?.(
+    () => picker(false),
+    args[0],
+    args[1]
+)) {
+    picker(false);
+}
 
       return result;
 
